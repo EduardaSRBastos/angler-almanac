@@ -164,6 +164,22 @@ function getMoonAndTideInfo(lang = "pt") {
   };
 }
 
+const RIVER_LOCAL_KEYS = [
+  "rio vouga",
+  "rio caima",
+  "rio agueda",
+  "poco de santiago",
+  "ponte de requeixo",
+];
+
+function isRiverLocal(localName) {
+  const normalized = (localName || "")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
+  return RIVER_LOCAL_KEYS.some((k) => normalized.includes(k));
+}
+
 const TIDE_SLUG_RULES = [
   { keys: ["meia laranja"], slug: "aveiro" },
   { keys: ["carregal"], slug: "carregal" },
@@ -184,10 +200,10 @@ const TIDE_SLUG_RULES = [
   { keys: ["estarreja"], slug: "estarreja" },
   { keys: ["salreu"], slug: "salreu" },
   { keys: ["canelas"], slug: "canelas" },
-  { keys: ["cacia", "rio vouga", "rio caima"], slug: "cacia" },
+  { keys: ["cacia"], slug: "cacia" },
   { keys: ["esgueira"], slug: "esgueira" },
   { keys: ["vista alegre"], slug: "vista-alegre" },
-  { keys: ["gafanha do carmo", "rio agueda"], slug: "gafanha-do-carmo" },
+  { keys: ["gafanha do carmo"], slug: "gafanha-do-carmo" },
   { keys: ["cais comercial"], slug: "cais-comercial" },
   { keys: ["cais da pedra"], slug: "cais-da-pedra" },
   { keys: ["ponte cais"], slug: "ponte-cais-n-2" },
@@ -202,9 +218,11 @@ const TIDE_SLUG_RULES = [
 ];
 
 function getLocalTideUrl(localName) {
+  if (isRiverLocal(localName)) return "";
+
   const normalized = (localName || "")
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[̀-ͯ]/g, "")
     .toLowerCase();
 
   const match = TIDE_SLUG_RULES.find((rule) =>
@@ -212,6 +230,34 @@ function getLocalTideUrl(localName) {
   );
   const slug = match ? match.slug : "aveiro";
   return `https://tabuademares.com/pt/aveiro/${slug}#_mares`;
+}
+
+function hideRiverTideButtons(root = document) {
+  const links = root.querySelectorAll(
+    'a[href*="tabuademares.com"], a[href=""]',
+  );
+  links.forEach((a) => {
+    if (a.closest("#tide-moon-bar")) return;
+    const card = a.closest("article, .card, .local-card, section, li, div");
+    const cardText = card ? card.textContent : "";
+    const href = a.getAttribute("href") || "";
+    if (href === "" || isRiverLocal(cardText)) {
+      a.remove();
+    }
+  });
+}
+
+if (typeof document !== "undefined") {
+  const observer = new MutationObserver(() => hideRiverTideButtons(document));
+  if (document.body) {
+    hideRiverTideButtons(document);
+    observer.observe(document.body, { childList: true, subtree: true });
+  } else {
+    document.addEventListener("DOMContentLoaded", () => {
+      hideRiverTideButtons(document);
+      observer.observe(document.body, { childList: true, subtree: true });
+    });
+  }
 }
 
 function renderTideBar(anchorEl) {

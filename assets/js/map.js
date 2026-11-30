@@ -23,13 +23,17 @@ const COORDS = {
     40.6355, -8.729,
   ],
   "Molhe da Meia Laranja (Praia da Barra, Ílhavo)": [40.6388, -8.7398],
+  "Forte da Barra (Gafanha da Nazaré, Ílhavo)": [40.6415, -8.7455],
   "Triângulo / Meia Laranja (Canal de Mira, Ílhavo)": [40.6368, -8.7368],
   "Cais da Bruxa / Gafanha da Encarnação (Ílhavo)": [40.6135, -8.741],
   "Quebramar Sul da Barra / Costa Nova (Ílhavo)": [40.6408, -8.7565],
   "Molhe Sul da Barra / Costa Nova (Ílhavo)": [40.6422, -8.7525],
   "Molhes da Costa Nova (Ílhavo)": [40.612, -8.7565],
   "Praia da Barra / Costa Nova (Ílhavo)": [40.6285, -8.752],
+  "Praia da Vagueira / Molhes (Vagos)": [40.5585, -8.7685],
+  "Ponte de Requeixo - Rio Vouga (Aveiro)": [40.6065, -8.5455],
   "Rio Vouga - Macinhata do Vouga / Carvoeiro (Águeda)": [40.6742, -8.4585],
+  "Poço de Santiago - Rio Vouga (Sever do Vouga)": [40.7285, -8.3825],
   "Rio Caima - Vale de Cambra / Sever do Vouga": [40.8245, -8.389],
   "Rio Águeda - Ponte de Requeixo / Óis da Ribeira (Águeda)": [
     40.5865, -8.4995,
@@ -40,7 +44,7 @@ function normalizeLocalKey(str) {
   return String(str || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[-–-]/g, " ")
+    .replace(/[-–—]/g, " ")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
@@ -79,7 +83,7 @@ function geoToSvg(lat, lon) {
 const MIN_MAP_W = 420;
 const MAX_MAP_W = 1100;
 let mapView = { x: 0, y: 0, w: 600, h: 420 };
-const BOUNDS = { minX: 0, maxX: 1400, minY: -220, maxY: 500 };
+const BOUNDS = { minX: 0, maxX: 1500, minY: -220, maxY: 500 };
 
 function clampView() {
   if (mapView.w >= MAX_MAP_W - 1) {
@@ -209,17 +213,33 @@ function initMap() {
       <path class="mapa-terra" d="M 355,195 L 385,190 L 380,225 L 345,235 Z" />
       <path class="mapa-terra" d="M 285,270 L 325,260 L 315,295 L 275,300 Z" />
 
+      <!-- Cursos dos rios interiores (Rio Vouga, Rio Caima e Rio Águeda) -->
+      <g fill="none" stroke="#6aa6c8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+        <!-- Rio Vouga (desagua na Ria junto a Aveiro, passando por Ponte de Requeixo, Carvoeiro e Poço de Santiago) -->
+        <path d="M 385,318 C 520,335 710,385 846,404 C 960,390 1075,345 1152,307 C 1265,275 1350,255 1421,230 C 1495,205 1560,185 1640,165" stroke-width="5.5" />
+        <!-- Rio Caima (nasce a norte em Vale de Cambra e junta-se ao Vouga) -->
+        <path d="M 1410,-15 C 1405,35 1398,65 1398,93 C 1395,145 1375,195 1355,248" stroke-width="4" />
+        <!-- Rio Águeda / Pateira (liga Óis da Ribeira / Requeixo ao baixo Vouga) -->
+        <path d="M 855,403 C 915,418 965,430 1008,432 C 1070,435 1130,445 1200,460" stroke-width="4" />
+      </g>
+
       <text class="mapa-label" x="45" y="160">OCEANO ATLÂNTICO</text>
-      <text class="mapa-label" x="490" y="-155">Espinho</text>
-      <text class="mapa-label" x="470" y="-65">Cortegaça</text>
+      <text class="mapa-label" x="505" y="-164">Espinho</text>
+      <text class="mapa-label" x="462" y="-70">Cortegaça</text>
+      <text class="mapa-label" x="398" y="30">Furadouro</text>
       <text class="mapa-label" x="480" y="75">Ovar</text>
       <text class="mapa-label" x="505" y="140">Estarreja</text>
       <text class="mapa-label" x="430" y="215">Murtosa</text>
-      <text class="mapa-label" x="395" y="330">Aveiro</text>
-      <text class="mapa-label" x="245" y="395">Ílhavo</text>
-      <text class="mapa-label" x="980" y="425">Águeda / Rio Águeda</text>
-      <text class="mapa-label" x="1120" y="305">Rio Vouga</text>
-      <text class="mapa-label" x="1340" y="95">Rio Caima</text>
+      <text class="mapa-label" x="285" y="182">Torreira</text>
+      <text class="mapa-label" x="145" y="295">São Jacinto</text>
+      <text class="mapa-label" x="395" y="315">Aveiro</text>
+      <text class="mapa-label" x="245" y="395">Ílhavo / Barra</text>
+      <text class="mapa-label" x="155" y="472">Costa Nova / Vagueira</text>
+      <text class="mapa-label" x="775" y="385">Ponte de Requeixo</text>
+      <text class="mapa-label" x="1085" y="290">Carvoeiro (Rio Vouga)</text>
+      <text class="mapa-label" x="1355" y="212">Poço de Santiago (Vouga)</text>
+      <text class="mapa-label" x="1418" y="96">Rio Caima</text>
+      <text class="mapa-label" x="965" y="455">Óis da Ribeira / Rio Águeda</text>
 
       <g id="mapa-pins"></g>
     </svg>
@@ -347,8 +367,8 @@ function updateMapMarkers(groups) {
       const ys = visiblePoints.map((p) => p[1]);
       const centerX = (Math.min(...xs) + Math.max(...xs)) / 2;
       const centerY = (Math.min(...ys) + Math.max(...ys)) / 2;
-      mapView.w = 680;
-      mapView.h = 680 * (420 / 600);
+      mapView.w = 720;
+      mapView.h = 720 * (420 / 600);
       mapView.x = centerX - mapView.w / 2;
       mapView.y = centerY - mapView.h / 2;
       updateViewBox();
