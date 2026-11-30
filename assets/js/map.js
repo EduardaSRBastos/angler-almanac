@@ -1,33 +1,76 @@
 // --- Mapa Interativo SVG ---
 const COORDS = {
-  "Cais da Tijosa / Canal de Ovar (Ovar)": [40.8615, -8.651],
+  "Praia de Espinho (Espinho)": [41.0085511, -8.6469346],
+  "Praia de Cortegaça (Ovar)": [40.9415, -8.6592],
+  "Cais da Tijosa / Canal de Ovar (Ovar)": [40.8208118, -8.6495373],
   "Cais do Carregal (Ovar)": [40.8481, -8.6582],
-  "Cais da Cova do Chegado (Ovar)": [40.8355, -8.663],
-  "Cais do Torrão (Válega, Ovar)": [40.818, -8.6595],
+  "Cais do Torrão (Válega, Ovar)": [40.8231165, -8.6327221],
   "Cais da Ribeira da Aldeia (Pardilhó, Estarreja)": [40.7995, -8.6435],
-  "Cais da Ribeira do Mourão (Bunheiro, Murtosa)": [40.7685, -8.6655],
-  "Cais da Ribeira de Pardelhas (Murtosa)": [40.7425, -8.6672],
-  "Cais do Bico (Murtosa)": [40.7289, -8.6698],
-  "Cais da Béstida (Torreira, Murtosa)": [40.7638, -8.6865],
-  "Ponte da Varela (Torreira, Murtosa)": [40.7589, -8.6881],
+  "Cais da Ribeira do Mourão (Avanca, Estarreja)": [40.8132115, -8.6137742],
+  "Cais da Cova do Chegado (Murtosa)": [40.7258049, -8.6389842],
+  "Cais da Ribeira de Pardelhas (Murtosa)": [40.7385581, -8.6615273],
+  "Cais do Bico (Murtosa)": [40.729547, -8.6485517],
+  "Ponte da Varela (Torreira, Murtosa)": [40.7897306, -8.6730611],
+  "Cais da Béstida (Torreira, Murtosa)": [40.760587, -8.677441],
   "Canal de Ovar / Murtosa (Carregal / Torreira)": [40.795, -8.674],
   "Praia do Furadouro (Ovar)": [40.8712, -8.6775],
   "Praia da Torreira (Murtosa)": [40.7618, -8.7135],
-  "Molhe de São Jacinto (Aveiro)": [40.6462, -8.7535],
-  "Molhe Norte da Barra / São Jacinto (Aveiro)": [40.6442, -8.7568],
-  "Quebramar Norte da Barra / São Jacinto (Aveiro)": [40.653, -8.7495],
+  "Molhe de São Jacinto (Aveiro)": [40.6629007, -8.726964],
+  "Molhe Norte da Barra / São Jacinto (Aveiro)": [40.6442388, -8.761862],
+  "Quebramar Norte da Barra / São Jacinto (Aveiro)": [40.6442388, -8.761862],
   "Praia de São Jacinto (Aveiro)": [40.6685, -8.746],
   "Canal de Mira / Jardim Oudinot (Gafanha da Nazaré, Ílhavo)": [
     40.6355, -8.729,
   ],
-  "Molhe da Meia Laranja (Praia da Barra, Ílhavo)": [40.6388, -8.7398],
+  "Molhe da Meia Laranja (Praia da Barra, Ílhavo)": [40.643984, -8.7497189],
+  "Forte da Barra (Gafanha da Nazaré, Ílhavo)": [40.6447567, -8.7319437],
   "Triângulo / Meia Laranja (Canal de Mira, Ílhavo)": [40.6368, -8.7368],
   "Cais da Bruxa / Gafanha da Encarnação (Ílhavo)": [40.6135, -8.741],
   "Quebramar Sul da Barra / Costa Nova (Ílhavo)": [40.6408, -8.7565],
   "Molhe Sul da Barra / Costa Nova (Ílhavo)": [40.6422, -8.7525],
   "Molhes da Costa Nova (Ílhavo)": [40.612, -8.7565],
   "Praia da Barra / Costa Nova (Ílhavo)": [40.6285, -8.752],
+  "Praia da Vagueira / Molhes (Vagos)": [40.5593161, -8.7718947],
+  "Ponte de Requeixo - Rio Vouga (Aveiro)": [40.5915091, -8.5255351],
+  "Rio Vouga - Macinhata do Vouga / Carvoeiro (Águeda)": [
+    40.6828963, -8.4329282,
+  ],
+  "Poço de Santiago - Rio Vouga (Sever do Vouga)": [40.6995187, -8.3763064],
+  "Rio Caima - Telhadela (Albergaria-a-Velha)": [40.7617352, -8.4523197],
+  "Rio Águeda - Ponte de Requeixo / Óis da Ribeira (Águeda)": [
+    40.5763071, -8.5125013,
+  ],
 };
+
+function normalizeLocalKey(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[-–—]/g, " ")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function getCoordByLocalName(localName) {
+  if (!localName) return null;
+  if (COORDS[localName]) return COORDS[localName];
+
+  const target = normalizeLocalKey(localName);
+  if (!target) return null;
+
+  for (const [key, coords] of Object.entries(COORDS)) {
+    const normKey = normalizeLocalKey(key);
+    if (
+      normKey === target ||
+      normKey.includes(target) ||
+      target.includes(normKey)
+    ) {
+      return coords;
+    }
+  }
+  return null;
+}
 
 function geoToSvg(lat, lon) {
   const minLat = 40.595,
@@ -39,18 +82,45 @@ function geoToSvg(lat, lon) {
   return [Math.round(x), Math.round(y)];
 }
 
+const MIN_MAP_W = 420;
+const MAX_MAP_W = 1100;
 let mapView = { x: 0, y: 0, w: 600, h: 420 };
-const BOUNDS = { minX: -150, maxX: 850, minY: -180, maxY: 650 };
+const BOUNDS = { minX: 0, maxX: 1550, minY: -220, maxY: 500 };
 
 function clampView() {
   mapView.x = Math.max(
     BOUNDS.minX,
     Math.min(BOUNDS.maxX - mapView.w, mapView.x),
   );
-  mapView.y = Math.max(
-    BOUNDS.minY,
-    Math.min(BOUNDS.maxY - mapView.h, mapView.y),
-  );
+
+  const boundsH = BOUNDS.maxY - BOUNDS.minY;
+  if (mapView.h >= boundsH) {
+    mapView.y = BOUNDS.minY;
+  } else {
+    mapView.y = Math.max(
+      BOUNDS.minY,
+      Math.min(BOUNDS.maxY - mapView.h, mapView.y),
+    );
+  }
+}
+
+function updateDynamicScaleElements() {
+  const svg = $("mapa-svg");
+  if (!svg) return;
+
+  const zoomRatio = Math.max(1, mapView.w / 600);
+  const labelSize = +(11 * Math.pow(zoomRatio, 0.92)).toFixed(1);
+  const pinRadius = +(6 * Math.pow(zoomRatio, 0.65)).toFixed(1);
+  const pinStroke = +(1.8 * Math.pow(zoomRatio, 0.55)).toFixed(1);
+
+  svg.querySelectorAll(".mapa-label").forEach((lbl) => {
+    lbl.style.fontSize = `${labelSize}px`;
+  });
+
+  svg.querySelectorAll(".mapa-pin").forEach((pin) => {
+    pin.setAttribute("r", pinRadius);
+    pin.setAttribute("stroke-width", pinStroke);
+  });
 }
 
 function updateViewBox() {
@@ -61,6 +131,7 @@ function updateViewBox() {
     "viewBox",
     `${mapView.x} ${mapView.y} ${mapView.w} ${mapView.h}`,
   );
+  updateDynamicScaleElements();
 }
 
 function setSelectedPin(localName) {
@@ -131,7 +202,7 @@ function openMapPopup(localName, items) {
 }
 
 function focusLocalOnMap(localName) {
-  const coords = COORDS[localName];
+  const coords = getCoordByLocalName(localName);
   const items = currentGroups.get(localName);
   const mapBox = $("mapa-pesqueiros");
   if (!coords || !items || !mapBox) return;
@@ -139,8 +210,8 @@ function focusLocalOnMap(localName) {
   mapBox.scrollIntoView({ behavior: "smooth", block: "center" });
 
   const [cx, cy] = geoToSvg(coords[0], coords[1]);
-  mapView.w = 380;
-  mapView.h = 380 * (420 / 600);
+  mapView.w = 480;
+  mapView.h = 480 * (420 / 600);
   mapView.x = cx - mapView.w / 2;
   mapView.y = cy - mapView.h / 2 + 25;
   updateViewBox();
@@ -153,19 +224,48 @@ function initMap() {
   if (!box) return;
 
   box.innerHTML = `
-    <svg id="mapa-svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-label="Mapa da Ria de Aveiro" style="cursor:grab">
-      <path class="mapa-terra" d="M 380,-300 L 1000,-300 L 1000,800 L 120,800 L 200,350 L 260,310 L 340,260 L 395,210 L 415,150 L 450,110 L 470,50 Z" />
-      <path class="mapa-terra" d="M 365,-300 L 475,-300 L 445,0 L 420,95 L 365,175 L 330,235 L 250,295 L 145,342 L 112,346 L 118,325 L 210,245 L 295,140 Z" />
-      <path class="mapa-terra" d="M 105,360 L 165,362 L 110,800 L 20,800 Z" />
+    <svg id="mapa-svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" aria-label="Mapa da Ria de Aveiro" style="cursor:grab">
+      <path class="mapa-terra" d="M 380,-400 L 1800,-400 L 1800,850 L 120,850 L 200,350 L 260,310 L 340,260 L 395,210 L 415,150 L 450,110 L 470,50 Z" />
+      <path class="mapa-terra" d="M 365,-400 L 475,-400 L 445,0 L 420,95 L 365,175 L 330,235 L 250,295 L 145,342 L 112,346 L 118,325 L 210,245 L 295,140 Z" />
+      <path class="mapa-terra" d="M 105,360 L 165,362 L 110,850 L 20,850 Z" />
       <path class="mapa-terra" d="M 355,195 L 385,190 L 380,225 L 345,235 Z" />
       <path class="mapa-terra" d="M 285,270 L 325,260 L 315,295 L 275,300 Z" />
 
+      <!-- Cursos dos rios interiores (Rio Vouga, Rio Caima e Rio Águeda) -->
+      <g fill="none" stroke="#6aa6c8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+        <!-- Rio Vouga (desagua na Ria junto a Aveiro, passando por Ponte de Requeixo, Carvoeiro e Poço de Santiago) -->
+        <path d="M 385,318 C 560,355 760,405 916,425 C 1040,395 1150,335 1243,295 C 1320,282 1385,276 1442,271 C 1510,262 1580,250 1650,240" stroke-width="5.5" />
+        <!-- Rio Caima (passa em Telhadela e junta-se ao Vouga) -->
+        <path d="M 1210,30 C 1195,95 1175,145 1174,183 C 1178,235 1195,275 1215,305" stroke-width="4" />
+        <!-- Rio Águeda / Pateira (liga Óis da Ribeira / Requeixo ao baixo Vouga) -->
+        <path d="M 916,425 C 938,438 952,445 962,447 C 1020,455 1090,468 1170,480" stroke-width="4" />
+      </g>
+
+      <!-- Símbolo minimalista do Norte no mar -->
+      <g transform="translate(68, 72)" aria-hidden="true" opacity="0.72">
+        <circle cx="0" cy="0" r="16" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.3" />
+        <polygon points="0,-13 3.5,2 0,-1 -3.5,2" fill="#dc2626" />
+        <polygon points="0,13 3.5,-2 0,1 -3.5,-2" fill="currentColor" fill-opacity="0.3" />
+        <text x="0" y="-19" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" letter-spacing="0.06em">N</text>
+      </g>
+
       <text class="mapa-label" x="45" y="160">OCEANO ATLÂNTICO</text>
+      <text class="mapa-label" x="505" y="-164">Espinho</text>
+      <text class="mapa-label" x="462" y="-70">Cortegaça</text>
+      <text class="mapa-label" x="398" y="30">Furadouro</text>
       <text class="mapa-label" x="480" y="75">Ovar</text>
-      <text class="mapa-label" x="505" y="140">Estarreja</text>
-      <text class="mapa-label" x="430" y="215">Murtosa</text>
-      <text class="mapa-label" x="395" y="330">Aveiro</text>
-      <text class="mapa-label" x="245" y="395">Ílhavo</text>
+      <text class="mapa-label" x="505" y="130">Estarreja</text>
+      <text class="mapa-label" x="445" y="210">Murtosa</text>
+      <text class="mapa-label" x="285" y="182">Torreira</text>
+      <text class="mapa-label" x="145" y="295">São Jacinto</text>
+      <text class="mapa-label" x="395" y="315">Aveiro</text>
+      <text class="mapa-label" x="245" y="395">Ílhavo / Barra</text>
+      <text class="mapa-label" x="155" y="472">Costa Nova / Vagueira</text>
+      <text class="mapa-label" x="835" y="405">Ponte de Requeixo</text>
+      <text class="mapa-label" x="1180" y="275">Carvoeiro (Rio Vouga)</text>
+      <text class="mapa-label" x="1365" y="252">Poço de Santiago (Vouga)</text>
+      <text class="mapa-label" x="1192" y="180">Rio Caima (Telhadela)</text>
+      <text class="mapa-label" x="978" y="468">Óis da Ribeira / Rio Águeda</text>
 
       <g id="mapa-pins"></g>
     </svg>
@@ -180,9 +280,7 @@ function initMap() {
   const svg = $("mapa-svg");
 
   function zoomBy(factor) {
-    const minW = 450;
-    const maxW = 900;
-    const newW = Math.min(maxW, Math.max(minW, mapView.w * factor));
+    const newW = Math.min(MAX_MAP_W, Math.max(MIN_MAP_W, mapView.w * factor));
     const newH = newW * (420 / 600);
     mapView.x -= (newW - mapView.w) / 2;
     mapView.y -= (newH - mapView.h) / 2;
@@ -257,12 +355,15 @@ function updateMapMarkers(groups) {
   if (popup) popup.hidden = true;
 
   const svgNS = pinsLayer.namespaceURI;
+  const visiblePoints = [];
 
   groups.forEach((items, localName) => {
-    const coords = COORDS[localName];
+    const coords = getCoordByLocalName(localName);
     if (!coords) return;
 
     const [cx, cy] = geoToSvg(coords[0], coords[1]);
+    visiblePoints.push([cx, cy]);
+
     const circle = document.createElementNS(svgNS, "circle");
     circle.setAttribute("cx", cx);
     circle.setAttribute("cy", cy);
@@ -282,4 +383,28 @@ function updateMapMarkers(groups) {
 
     pinsLayer.appendChild(circle);
   });
+
+  if (visiblePoints.length > 0) {
+    const hasInland = visiblePoints.some(([cx]) => cx > 750);
+    const hasCoast = visiblePoints.some(([cx]) => cx <= 750);
+
+    if (hasInland && !hasCoast) {
+      const xs = visiblePoints.map((p) => p[0]);
+      const ys = visiblePoints.map((p) => p[1]);
+      const centerX = (Math.min(...xs) + Math.max(...xs)) / 2;
+      const centerY = (Math.min(...ys) + Math.max(...ys)) / 2;
+      mapView.w = 720;
+      mapView.h = 720 * (420 / 600);
+      mapView.x = centerX - mapView.w / 2;
+      mapView.y = centerY - mapView.h / 2;
+      updateViewBox();
+    } else if (!hasInland && hasCoast && mapView.x > 450) {
+      mapView = { x: 0, y: 0, w: 600, h: 420 };
+      updateViewBox();
+    } else {
+      updateDynamicScaleElements();
+    }
+  } else {
+    updateDynamicScaleElements();
+  }
 }

@@ -27,8 +27,8 @@ EQUIP_DATA.checklist = {
         {
           id: "licenca",
           tags: ["todas"],
-          pt: "Licença de pesca lúdica válida (Multibanco) + Cartão de Cidadão",
-          en: "Valid recreational fishing license + ID card",
+          pt: "Licença de pesca lúdica válida (BMar/Multibanco para mar/ria ou ICNF para rio) + Cartão de Cidadão",
+          en: "Valid recreational fishing license (BMar/ATM for sea/lagoon or ICNF for river) + ID card",
         },
         {
           id: "telemovel-bateria",
@@ -45,8 +45,8 @@ EQUIP_DATA.checklist = {
         {
           id: "calcado-aderente",
           tags: ["todas"],
-          pt: "Calçado antiderrapante (pedras dos molhes e cais escorregadios)",
-          en: "Non-slip footwear (slippery pier rocks and docks)",
+          pt: "Calçado antiderrapante (pedras dos molhes, cais e margens húmidas de rio)",
+          en: "Non-slip footwear (slippery pier rocks, docks, and damp riverbanks)",
         },
         {
           id: "luvas-pesca",
@@ -72,14 +72,14 @@ EQUIP_DATA.checklist = {
         {
           id: "desembochador",
           tags: ["boia", "fundo"],
-          pt: "Desembochador (para anzóis engolidos por sargos ou robaletes)",
-          en: "Disgorger (for deep-hooked bream or school bass)",
+          pt: "Desembochador (para anzóis engolidos por sargos, robaletes, barbos ou escalos)",
+          en: "Disgorger (for deep-hooked bream, school bass, barbels, or chub)",
         },
         {
           id: "xalavar",
           tags: ["todas"],
-          pt: "Xalavar telescópico (essencial em cais e muralhas altas da Ria)",
-          en: "Telescopic landing net (essential on high Ria docks and walls)",
+          pt: "Xalavar telescópico com rede emborrachada (essencial em cais, muralhas e margens de rio)",
+          en: "Telescopic rubber-mesh landing net (essential on docks, walls, and riverbanks)",
         },
         {
           id: "pano-balde",
@@ -90,8 +90,8 @@ EQUIP_DATA.checklist = {
         {
           id: "regua-medida",
           tags: ["todas"],
-          pt: "Fita métrica para verificar tamanhos mínimos legais",
-          en: "Measuring tape to check legal minimum sizes",
+          pt: "Fita métrica para verificar tamanhos mínimos legais (mar e águas interiores)",
+          en: "Measuring tape to check legal minimum sizes (saltwater & freshwater)",
         },
       ],
     },
@@ -117,26 +117,26 @@ EQUIP_DATA.checklist = {
         {
           id: "anzois-destorcedores",
           tags: ["boia", "fundo"],
-          pt: "Caixa com anzóis (n.º 4 a 10), destorcedores simples e missangas",
-          en: "Tackle box with hooks (#4 to #10), barrel swivels and beads",
+          pt: "Caixa com anzóis (n.º 4 a 12, incluindo sem barbela para rio), destorcedores e missangas",
+          en: "Tackle box with hooks (#4 to #12, including barbless for rivers), barrel swivels and beads",
         },
         {
           id: "chumbadas-fundo",
           tags: ["fundo"],
-          pt: "Chumbadas de correr / pêra (10–25 g) + destorcedores com alfinete",
-          en: "Running / pear sinkers (10–25 g) + snap swivels",
+          pt: "Chumbadas de correr / pêra / olivette (10–25 g) + destorcedores com alfinete",
+          en: "Running / pear / olivette sinkers (10–25 g) + snap swivels",
         },
         {
           id: "boias-correr",
           tags: ["boia"],
-          pt: "Bóias de correr (8–20 g) + nós de correr (stop knots) + chumbos fendidos",
-          en: "Sliding floats (8–20 g) + stop knots + split shot weights",
+          pt: "Bóias de correr (4–20 g) + nós de correr (stop knots) + chumbos fendidos",
+          en: "Sliding floats (4–20 g) + stop knots + split shot weights",
         },
         {
           id: "amostras-spinning",
           tags: ["spinning"],
-          pt: "Caixa de spinning: Minnow (7–9 cm), Vinis (7–15 g), Colher e Snaps (alfinetes)",
-          en: "Spinning box: Minnow (7–9 cm), Soft Plastics (7–15 g), Spoon & Snaps",
+          pt: "Caixa de spinning: Minnow (5–9 cm), Vinis (senko/grub 7–15 g), Colher, Crankbait/Spinnerbait e Snaps",
+          en: "Spinning box: Minnow (5–9 cm), Soft Plastics (senko/grub 7–15 g), Spoon, Crankbait/Spinnerbait & Snaps",
         },
         {
           id: "toneiras-eging",
@@ -147,8 +147,8 @@ EQUIP_DATA.checklist = {
         {
           id: "iscos-naturais",
           tags: ["boia", "fundo"],
-          pt: "Isco natural (minhoca, camarão, berbigão, pão/massa) + faca pequena",
-          en: "Natural bait (worms, shrimp, cockles, bread/paste) + small bait knife",
+          pt: "Isco natural (minhoca, camarão, berbigão, milho doce, asticot, pão/massa) + faca pequena",
+          en: "Natural bait (worms, shrimp, cockles, sweetcorn, maggots, bread/paste) + small bait knife",
         },
       ],
     },

@@ -19,8 +19,8 @@ EQUIP_DATA.nos = [
       en: "Compact, high-strength terminal knot that passes doubled line through the eye, preventing braided line from slipping or cutting under load.",
     },
     use: {
-      pt: "Serve para prender destorcedores, snaps (alfinetes), anzóis de olhal largo e amostras diretamente à linha. Usa-se no spinning, bóia ou fundo — sobretudo com multifilamento ou quando precisas de trocar rápido de montagem ao vento ou à noite.",
-      en: "Used to tie swivels, snaps, wide-eye hooks, and lures directly to the line. Best for spinning, float, or bottom fishing—especially with slippery braid or when re-rigging quickly at night or in wind.",
+      pt: "Serve para prender destorcedores, snaps (alfinetes), anzóis de olhal largo (incluindo montagens Texas para achigã) e amostras diretamente à linha. Usa-se no spinning de mar ou rio, bóia ou fundo, sobretudo com multifilamento ou quando precisas de trocar rápido de montagem.",
+      en: "Used to tie swivels, snaps, wide-eye hooks (including Texas rigs for bass), and lures directly to the line. Best for sea or river spinning, float, or bottom fishing—especially with slippery braid or when re-rigging quickly.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="34" cy="32" r="10" stroke="var(--channel)" stroke-width="2.5"/>
@@ -34,8 +34,8 @@ EQUIP_DATA.nos = [
     difficulty: "facil",
     name: { pt: "Nó Clinch Melhorado", en: "Improved Clinch Knot" },
     tag: {
-      pt: "Anzóis de olhal pequeno e chumbadas",
-      en: "Small-eye hooks & sinkers",
+      pt: "Anzóis de olhal pequeno, colheres e chumbadas",
+      en: "Small-eye hooks, spinners & sinkers",
     },
     tutorialUrl: "https://www.animatedknots.com/improved-clinch-knot",
     videoUrl:
@@ -45,8 +45,8 @@ EQUIP_DATA.nos = [
       en: "Classic wrapped terminal knot locked at the base, offering a slimmer entry at the hook eye than the Palomar knot.",
     },
     use: {
-      pt: "Serve para atar anzóis pequenos, destorcedores, chumbadas com argola ou amostras onde a linha dobrada não cabe no olhal. Ideal com monofilamento e fluorocarbono fino/médio na pesca à bóia, ao fundo ou spinning ligeiro.",
-      en: "Used to tie small hooks, swivels, ringed sinkers, or lures where doubled line will not fit through the eye. Ideal with mono and light-to-medium fluorocarbon in float, bottom, or light spinning.",
+      pt: "Serve para atar anzóis pequenos, destorcedores, colheres giratórias de truta/escalo, chumbadas com argola ou amostras onde a linha dobrada não cabe no olhal. Ideal com monofilamento e fluorocarbono fino/médio na pesca à bóia, ao fundo ou spinning ligeiro.",
+      en: "Used to tie small hooks, swivels, trout/chub spinners, ringed sinkers, or lures where doubled line will not fit through the eye. Ideal with mono and light-to-medium fluorocarbon in float, bottom, or light spinning.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="28" cy="32" r="9" stroke="var(--channel)" stroke-width="2.5"/>
@@ -71,8 +71,8 @@ EQUIP_DATA.nos = [
       en: "Double-passed fixed loop knot that locks securely under tension without slipping or closing, far stronger than a simple overhand loop.",
     },
     use: {
-      pt: "Serve para criar uma argola na ponta do estralho para engatar num destorcedor (sistema laço-com-laço) ou trocar anzóis empatados sem cortar linha. Usa-se na pesca ao fundo, surfcasting e bóia para substituir rapidamente estralhos partidos ou embaraçados.",
-      en: "Used to form an end loop on a leader for loop-to-loop swivel connections or quick hook-length swaps without cutting line. Very practical in bottom, surfcasting, and float fishing.",
+      pt: "Serve para criar uma argola na ponta do estralho para engatar num destorcedor (sistema laço-com-laço) ou trocar anzóis empatados sem cortar linha. Usa-se na pesca ao fundo, surfcasting e bóia (mar, ria ou rio) para substituir rapidamente estralhos partidos ou embaraçados.",
+      en: "Used to form an end loop on a leader for loop-to-loop swivel connections or quick hook-length swaps without cutting line. Very practical in bottom, surfcasting, and float fishing (sea, lagoon, or river).",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M168 32 L96 32"/>
@@ -97,8 +97,8 @@ EQUIP_DATA.nos = [
       en: "Open, non-slip loop tied directly to a lure eye that stays open under load, giving hard lures unrestricted swimming freedom.",
     },
     use: {
-      pt: "Serve para prender amostras (minnows, passeantes, toneiras) diretamente ao fluorocarbono sem usar snap metálico. Usa-se em águas muito claras, com robalos desconfiados de dia ou em amostras pequenas cujo nadar ficaria pesado com um alfinete.",
-      en: "Used to attach lures (minnows, topwaters, squid jigs) directly to fluorocarbon without a metal snap. Best in clear water, for wary daytime sea bass, or with small lures whose action a clip would dampen.",
+      pt: "Serve para prender amostras (minnows, crankbaits, passeantes, poppers e toneiras) diretamente ao fluorocarbono sem usar snap metálico. Usa-se em águas muito claras de mar ou rio, com robalos, trutas ou achigãs desconfiados.",
+      en: "Used to attach lures (minnows, crankbaits, topwaters, poppers, and squid jigs) directly to fluorocarbon without a metal snap. Best in clear sea or river water for wary sea bass, trout, or largemouth bass.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M168 32 L112 32"/>
@@ -124,8 +124,8 @@ EQUIP_DATA.nos = [
       en: "Symmetrical line-to-line splice made of two opposing Uni knots that slide together and lock securely against each other.",
     },
     use: {
-      pt: "Serve para unir duas linhas de diâmetro igual ou semelhante — por exemplo, ligar a linha mãe (multifilamento ou nylon) a um estralho de fluorocarbono, ou emendar uma linha partida na praia. Ideal no spinning, bóia ou surfcasting em qualquer pesqueiro.",
-      en: "Used to join two lines of equal or similar diameter—such as connecting mainline braid or mono to a fluorocarbon leader, or repairing a snapped line on the beach. Great for spinning, float, or surfcasting.",
+      pt: "Serve para unir duas linhas de diâmetro igual ou semelhante, por exemplo, ligar a linha mãe (multifilamento ou nylon) a um estralho de fluorocarbono, ou emendar uma linha partida. Ideal no spinning, bóia ou fundo em qualquer pesqueiro de mar, ria ou rio.",
+      en: "Used to join two lines of equal or similar diameter—such as connecting mainline braid or mono to a fluorocarbon leader, or repairing a snapped line. Great for spinning, float, or bottom fishing in sea, lagoon, or river.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <line x1="12" y1="30" x2="112" y2="30" stroke="var(--channel)" stroke-width="2.2"/>
@@ -150,8 +150,8 @@ EQUIP_DATA.nos = [
       en: "Slim, tapered splice where the thinner line wraps over a doubled loop of the thicker line, avoiding sharp bends and reducing guide friction.",
     },
     use: {
-      pt: "Serve para unir um multifilamento fino a um baixo de fluorocarbono grosso ou a um chicote de arranque. Usa-se em molhes, rochas e zonas com mexilhão onde precisas de um estralho resistente à abrasão sem um nó volumoso que bata nos passadores.",
-      en: "Used to join thin braided mainline to a heavy fluorocarbon leader or surfcasting shock leader. Essential around rocky jetties and mussel beds where abrasion resistance and smooth guide passage matter.",
+      pt: "Serve para unir um multifilamento fino a um baixo de fluorocarbono grosso ou a um chicote de arranque. Usa-se em molhes, rochas, mexilhão ou margens de rio com troncos e pedras onde precisas de resistência à abrasão sem bater nos passadores.",
+      en: "Used to join thin braided mainline to a heavy fluorocarbon leader or surfcasting shock leader. Essential around rocky jetties, mussel beds, or snaggy riverbanks where abrasion resistance and smooth guide passage matter.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 27 L122 27 C134 27, 134 37, 122 37 L12 37" stroke="var(--channel)" stroke-width="2.5"/>
@@ -175,8 +175,8 @@ EQUIP_DATA.nos = [
       en: "Ultra-slim friction splice where braided line grips a straight fluorocarbon leader without creating a bulky knot or bending the leader.",
     },
     use: {
-      pt: "Serve para ligar multifilamento a estralhos compridos de fluorocarbono (1,5 m a 3 m) que entram dentro dos passadores ao lançar. Usa-se no spinning de praia ou molhes quando precisas de ganhar metros extra no lançamento sem prender nos passadores.",
-      en: "Used to join braided mainline to long fluorocarbon leaders (1.5 m–3 m) that wind through rod guides during the cast. Ideal for beach or jetty spinning when maximum casting distance is needed.",
+      pt: "Serve para ligar multifilamento a estralhos compridos de fluorocarbono (1,5 m a 3 m) que entram dentro dos passadores ao lançar. Usa-se no spinning de praia, molhes ou albufeiras quando precisas de ganhar metros extra no lançamento sem prender nos passadores.",
+      en: "Used to join braided mainline to long fluorocarbon leaders (1.5 m–3 m) that wind through rod guides during the cast. Ideal for beach, jetty, or reservoir spinning when maximum casting distance is needed.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <line x1="12" y1="32" x2="128" y2="32" stroke="var(--channel)" stroke-width="3"/>
@@ -200,8 +200,8 @@ EQUIP_DATA.nos = [
       en: "Small auxiliary thread knot tied around the mainline that slides under finger pressure to act as an adjustable depth stop.",
     },
     use: {
-      pt: "Serve para definir a profundidade a que o isco trabalha nas montagens de bóia de correr (acompanhado de uma missanga). Usa-se em molhes fundos, pontões ou cais onde a altura da água é maior que o comprimento da cana.",
-      en: "Used to set bait depth on sliding float rigs (paired with a small bead). Essential off deep jetties, piers, or harbors where water depth exceeds rod length.",
+      pt: "Serve para definir a profundidade a que o isco trabalha nas montagens de bóia de correr (acompanhado de uma missanga). Usa-se em molhes fundos, pontões, cais ou poços profundos de rio onde a altura da água é maior que o comprimento da cana.",
+      en: "Used to set bait depth on sliding float rigs (paired with a small bead). Essential off deep jetties, piers, harbors, or deep river pools where water depth exceeds rod length.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <line x1="12" y1="32" x2="168" y2="32"/>

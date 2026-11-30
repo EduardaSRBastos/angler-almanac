@@ -100,7 +100,15 @@ function linkifySpeciesNames(text, lang) {
     },
     {
       query: "Sargo",
-      patterns: ["sargos", "sarguinhos", "sargo", "white seabream", "seabream"],
+      patterns: [
+        "sargos-legítimos",
+        "sargo-legítimo",
+        "sargos",
+        "sarguinhos",
+        "sargo",
+        "white seabream",
+        "seabream",
+      ],
     },
     {
       query: "Corvina",
@@ -112,7 +120,14 @@ function linkifySpeciesNames(text, lang) {
     },
     {
       query: "Solha",
-      patterns: ["solhas", "solha", "flounder", "plaice"],
+      patterns: [
+        "solhas-da-pedra",
+        "solha-da-pedra",
+        "solhas",
+        "solha",
+        "flounder",
+        "plaice",
+      ],
     },
     {
       query: "Tainha",
@@ -135,8 +150,24 @@ function linkifySpeciesNames(text, lang) {
       patterns: ["polvos", "polvo", "octopus"],
     },
     {
-      query: "Bailas",
+      query: "Baila",
       patterns: ["bailas", "baila", "spotted seabass"],
+    },
+    {
+      query: "Besugo / Alcorraz",
+      patterns: ["besugos", "besugo", "alcorraz", "axillary seabream"],
+    },
+    {
+      query: "Cavala",
+      patterns: ["cavalas", "cavala", "mackerel", "chub mackerel"],
+    },
+    {
+      query: "Sarda",
+      patterns: ["sardas", "sarda", "atlantic mackerel"],
+    },
+    {
+      query: "Carapau",
+      patterns: ["carapaus", "carapau", "horse mackerel"],
     },
     {
       query: "Faneca",
@@ -155,8 +186,37 @@ function linkifySpeciesNames(text, lang) {
       patterns: ["carpas", "carpa", "carp"],
     },
     {
-      query: "Barbo",
-      patterns: ["barbos", "barbo", "barbel"],
+      query: "Barbo-comum",
+      patterns: [
+        "barbos-comuns",
+        "barbo-comum",
+        "barbos",
+        "barbo",
+        "iberian barbel",
+        "barbel",
+      ],
+    },
+    {
+      query: "Truta-fário",
+      patterns: [
+        "trutas-fário",
+        "truta-fário",
+        "trutas",
+        "truta",
+        "brown trout",
+        "trout",
+      ],
+    },
+    {
+      query: "Escalo-do-norte",
+      patterns: [
+        "escalos-do-norte",
+        "escalo-do-norte",
+        "escalos",
+        "escalo",
+        "northern straight-mouth nase",
+        "chub",
+      ],
     },
   ];
 
@@ -215,10 +275,7 @@ function formatStructuredEquipLines(value, lang, linkify = true) {
   if (Array.isArray(value)) {
     const lis = value
       .map((line) => {
-        const withBoldLabel = String(line).replace(
-          /^([^:]{2,36}:)/,
-          "<strong>$1</strong>",
-        );
+        const withBoldLabel = String(line).replace(/^([^:]{2,36}:)/, "$1");
         let formatted = linkify
           ? formatMontagemWithLinks(withBoldLabel, lang)
           : withBoldLabel;
@@ -238,10 +295,7 @@ function formatStructuredEquipLines(value, lang, linkify = true) {
     if (parts.length > 1) {
       const lis = parts
         .map((line) => {
-          const withBoldLabel = line.replace(
-            /^([^:]{2,36}:)/,
-            "<strong>$1</strong>",
-          );
+          const withBoldLabel = line.replace(/^([^:]{2,36}:)/, "$1");
           let formatted = linkify
             ? formatMontagemWithLinks(withBoldLabel, lang)
             : withBoldLabel;
@@ -765,9 +819,12 @@ function renderEquipamento() {
               : item.desc || "";
 
           const descHtml = appendArrowToExternalLinks(
-            typeof formatMontagemWithLinks === "function"
-              ? formatMontagemWithLinks(rawDesc, lang)
-              : rawDesc,
+            linkifySpeciesNames(
+              typeof formatMontagemWithLinks === "function"
+                ? formatMontagemWithLinks(rawDesc, lang)
+                : rawDesc,
+              lang,
+            ),
           );
 
           const useRaw =

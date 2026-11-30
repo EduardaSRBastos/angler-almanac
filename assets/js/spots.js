@@ -301,6 +301,20 @@ function resetAllFilters() {
   }
 }
 
+function getLocalDirectionsUrl(localName) {
+  const coords =
+    typeof getCoordByLocalName === "function"
+      ? getCoordByLocalName(localName)
+      : typeof COORDS !== "undefined" && COORDS[localName]
+        ? COORDS[localName]
+        : null;
+
+  if (Array.isArray(coords) && coords.length >= 2) {
+    return `https://www.google.com/maps/dir/?api=1&destination=${coords[0]},${coords[1]}`;
+  }
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(localName + ", Aveiro, Portugal")}`;
+}
+
 function render() {
   const t = I18N[currentLang];
   const lang = typeof currentLang !== "undefined" ? currentLang : "pt";
@@ -353,10 +367,11 @@ function render() {
     lang === "pt"
       ? "Ver tábua de marés específica deste pesqueiro"
       : "View specific tide table for this spot";
-  const speciesJumpTitle =
+  const dirLinkLabel = lang === "pt" ? "📍 Direções ↗" : "📍 Directions ↗";
+  const dirLinkTitle =
     lang === "pt"
-      ? "Ver ficha de identificação desta espécie"
-      : "View species identification card";
+      ? "Abrir direções no Google Maps para este pesqueiro"
+      : "Open directions in Google Maps for this spot";
 
   els.lista.innerHTML = [...groups]
     .map(([name, items]) => {
@@ -364,13 +379,20 @@ function render() {
         typeof getLocalTideUrl === "function"
           ? getLocalTideUrl(name)
           : "https://tabuademares.com/pt/aveiro/aveiro#_mares";
+      const dirHref = getLocalDirectionsUrl(name);
+      const tideBtnHtml = tideHref
+        ? `<a href="${tideHref}" target="_blank" rel="noopener noreferrer" class="equip-decathlon-link local-tide-link" title="${tideLinkTitle}">${tideLinkLabel}</a>`
+        : "";
       return `
     <section class="local" id="${slugify(name)}">
       <h2 class="local-header">
         <button type="button" class="local-link" data-local="${name}" title="${t.verNoMapa}">
           <span>${name}</span>
         </button>
-        <a href="${tideHref}" target="_blank" rel="noopener noreferrer" class="equip-decathlon-link local-tide-link" title="${tideLinkTitle}">${tideLinkLabel}</a>
+        <div class="local-actions">
+          <a href="${dirHref}" target="_blank" rel="noopener noreferrer" class="equip-decathlon-link local-tide-link local-dir-link" title="${dirLinkTitle}">${dirLinkLabel}</a>
+          ${tideBtnHtml}
+        </div>
       </h2>
       <p class="tipo">${[...new Set(items.map((i) => i.tipo))].join(" · ")}</p>
       ${items

@@ -125,6 +125,56 @@ const SPECIES_SVGS = {
     <circle cx="50" cy="36" r="3.2" fill="#fff" stroke="currentColor" stroke-width="1.5"/>
     <path d="M48 36 L52 36" stroke="#111" stroke-width="1.8"/>
   </svg>`,
+
+  barbo: `<svg viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Barbo">
+    <path d="M18 48 C44 26, 100 25, 134 39 L164 23 L154 45 L164 67 L134 51 C100 64, 44 63, 18 48 Z" fill="#a88f58" stroke="currentColor" stroke-width="2"/>
+    <path d="M68 28 L82 14 L92 28 Z" fill="#8c733e" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M96 58 L112 72 L116 55 Z" fill="#c28144" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M21 50 C16 54, 13 57, 11 58 M26 52 C22 56, 20 59, 18 61" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="33" cy="41" r="3" fill="#fff" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="33" cy="41" r="1.4" fill="#111"/>
+  </svg>`,
+
+  carpa: `<svg viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Carpa">
+    <path d="M18 46 C40 19, 98 18, 134 39 L164 21 L154 45 L164 69 L134 51 C98 71, 40 70, 18 46 Z" fill="#b59449" stroke="currentColor" stroke-width="2"/>
+    <path d="M60 24 C82 16, 108 17, 124 31 L118 33 L62 28 Z" fill="#8f7232" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M94 60 L112 73 L118 55 Z" fill="#c97a3a" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M22 49 C17 53, 15 56, 13 57" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="33" cy="40" r="3.1" fill="#fff" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="33" cy="40" r="1.5" fill="#111"/>
+  </svg>`,
+
+  achiga: `<svg viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Achigã">
+    <path d="M16 45 C40 21, 98 20, 134 38 L164 23 L156 45 L164 67 L134 52 C98 69, 40 68, 16 45 Z" fill="#5c7d52" stroke="currentColor" stroke-width="2"/>
+    <path d="M62 26 L80 15 L92 26 L108 16 L118 30 Z" fill="#46633d" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M18 46 L36 49" stroke="#18262b" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M48 44 C78 42, 108 43, 134 45" stroke="#1e3319" stroke-width="3.2" stroke-dasharray="6 4"/>
+    <circle cx="32" cy="39" r="3.2" fill="#fff" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="32" cy="39" r="1.5" fill="#111"/>
+  </svg>`,
+
+  "truta-fario": `<svg viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Truta-fário">
+    <path d="M18 45 C42 24, 98 23, 134 38 L164 23 L157 45 L164 67 L134 52 C98 67, 42 66, 18 45 Z" fill="#9c8b63" stroke="currentColor" stroke-width="2"/>
+    <path d="M66 27 L82 15 L92 27 Z" fill="#7c6d49" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M114 31 L122 23 L125 33 Z" fill="#7c6d49" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="64" cy="38" r="2" fill="#dc2626"/>
+    <circle cx="80" cy="42" r="2" fill="#dc2626"/>
+    <circle cx="96" cy="37" r="2" fill="#dc2626"/>
+    <circle cx="110" cy="43" r="2" fill="#dc2626"/>
+    <circle cx="72" cy="33" r="1.7" fill="#1c1917"/>
+    <circle cx="90" cy="32" r="1.7" fill="#1c1917"/>
+    <circle cx="104" cy="34" r="1.7" fill="#1c1917"/>
+    <circle cx="32" cy="40" r="3" fill="#fff" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="32" cy="40" r="1.4" fill="#111"/>
+  </svg>`,
+
+  escalo: `<svg viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Escalo">
+    <path d="M18 45 C44 25, 100 25, 135 39 L164 23 L155 45 L164 67 L135 51 C100 65, 44 65, 18 45 Z" fill="#94a3b8" stroke="currentColor" stroke-width="2"/>
+    <path d="M68 27 L82 15 L90 27 Z" fill="#64748b" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M96 58 L112 71 L117 55 Z" fill="#f97316" fill-opacity="0.7" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="32" cy="40" r="3.1" fill="#fff" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="32" cy="40" r="1.5" fill="#111"/>
+  </svg>`,
 };
 
 function getSpeciesSvg(id) {
@@ -137,7 +187,7 @@ function getSpeciesSvg(id) {
 function normalizeSpeciesKey(str) {
   return String(str || "")
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
@@ -174,10 +224,11 @@ function renderSpeciesTab() {
 
   const labels = {
     pt: {
-      searchPlaceholder: "Pesquisar espécie (ex.: robalo, dourada, solha)...",
+      searchPlaceholder: "Pesquisar espécie (ex.: robalo, dourada, barbo)...",
       allHabitats: "Todos os habitats",
       salobra: "Salobra / Ria",
       mar: "Mar / Praia / Barra",
+      rio: "Água Doce / Rio",
       minSize: "Tam. mín.",
       season: "Época",
       idTitle: "Como identificar",
@@ -187,11 +238,11 @@ function renderSpeciesTab() {
       empty: "Nenhuma espécie encontrada com esse filtro.",
     },
     en: {
-      searchPlaceholder:
-        "Search species (e.g., seabass, gilthead, flounder)...",
+      searchPlaceholder: "Search species (e.g., seabass, gilthead, barbel)...",
       allHabitats: "All habitats",
       salobra: "Brackish / Lagoon",
       mar: "Sea / Beach / Inlet",
+      rio: "Freshwater / River",
       minSize: "Min. size",
       season: "Season",
       idTitle: "How to identify",
@@ -211,7 +262,9 @@ function renderSpeciesTab() {
     const matchHab =
       !speciesHabitatFilter ||
       (speciesHabitatFilter === "salobra" && habPt.includes("salobra")) ||
-      (speciesHabitatFilter === "mar" && habPt.includes("mar"));
+      (speciesHabitatFilter === "mar" && habPt.includes("mar")) ||
+      (speciesHabitatFilter === "rio" &&
+        (habPt.includes("doce") || habPt.includes("rio")));
     return matchQuery && matchHab;
   });
 
@@ -267,6 +320,7 @@ function renderSpeciesTab() {
           <button type="button" class="distrito-btn ${speciesHabitatFilter === "" ? "active" : ""}" data-sp-hab="">${labels.allHabitats}</button>
           <button type="button" class="distrito-btn ${speciesHabitatFilter === "salobra" ? "active" : ""}" data-sp-hab="salobra">${labels.salobra}</button>
           <button type="button" class="distrito-btn ${speciesHabitatFilter === "mar" ? "active" : ""}" data-sp-hab="mar">${labels.mar}</button>
+          <button type="button" class="distrito-btn ${speciesHabitatFilter === "rio" ? "active" : ""}" data-sp-hab="rio">${labels.rio}</button>
         </div>
       </div>
     </div>

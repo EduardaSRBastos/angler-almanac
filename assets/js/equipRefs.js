@@ -23,38 +23,97 @@ function normalizeRefText(str) {
     .trim();
 }
 
-function isAlsoFishSpecies(term) {
-  const normTerm = normalizeRefText(term);
-  if (!normTerm || normTerm.length < 3) return false;
+function getAllKnownSpeciesTerms() {
+  const terms = new Set();
+  const addLabel = (raw) => {
+    if (!raw) return;
+    const clean = stripHtmlTags(raw)
+      .replace(/\s*\([^)]*\)/g, "")
+      .trim();
+    if (!clean) return;
+    terms.add(clean);
+    clean.split(/\s*\/\s*/).forEach((part) => {
+      const p = part.trim();
+      if (p.length >= 3) {
+        terms.add(p);
+        const firstWord = p.split(/[-\s]+/)[0];
+        if (firstWord && firstWord.length >= 4) {
+          terms.add(firstWord);
+        }
+      }
+    });
+  };
+
+  if (typeof SPECIES_DATA !== "undefined" && Array.isArray(SPECIES_DATA)) {
+    SPECIES_DATA.forEach((sp) => {
+      if (sp.nome) {
+        addLabel(sp.nome.pt);
+        addLabel(sp.nome.en);
+      }
+    });
+  }
 
   if (typeof rows !== "undefined" && Array.isArray(rows)) {
-    return rows.some((r) => {
-      if (!r.peixe) return false;
-      const p = normalizeRefText(r.peixe);
-      return (
-        p === normTerm ||
-        p.startsWith(`${normTerm}-`) ||
-        p.startsWith(`${normTerm} `) ||
-        normTerm.startsWith(`${p}-`) ||
-        normTerm.startsWith(`${p} `)
-      );
-    });
+    rows.forEach((r) => addLabel(r.peixe));
   }
 
   const sel = document.getElementById("peixe");
   if (sel) {
-    return Array.from(sel.options).some((opt) => {
-      if (!opt.value) return false;
-      const p = normalizeRefText(opt.value);
-      return (
-        p === normTerm ||
-        p.startsWith(`${normTerm}-`) ||
-        p.startsWith(`${normTerm} `)
-      );
+    Array.from(sel.options).forEach((opt) => {
+      if (opt.value) addLabel(opt.value);
     });
   }
 
-  return false;
+  return Array.from(terms);
+}
+
+function isAlsoFishSpecies(term) {
+  const normTerm = normalizeRefText(term);
+  if (!normTerm || normTerm.length < 3) return false;
+
+  const speciesTerms = getAllKnownSpeciesTerms();
+  return speciesTerms.some((spTerm) => {
+    const p = normalizeRefText(spTerm);
+    return (
+      p === normTerm ||
+      p.startsWith(`${normTerm}-`) ||
+      p.startsWith(`${normTerm} `) ||
+      normTerm.startsWith(`${p}-`) ||
+      normTerm.startsWith(`${p} `)
+    );
+  });
+}
+
+function formatSpeciesWithLinks(text) {
+  if (!text || text === "—") return text || "";
+  const speciesTerms = getAllKnownSpeciesTerms()
+    .filter((t) => t.length >= 3)
+    .sort((a, b) => b.length - a.length);
+
+  if (!speciesTerms.length) return String(text);
+
+  const parts = String(text).split(/(<[^>]+>)/g);
+  return parts
+    .map((part) => {
+      if (part.startsWith("<")) return part;
+      const placeholders = [];
+      const pattern = new RegExp(
+        `(?<![\\wÀ-ÿ])(${speciesTerms.map(escapeRegExp).join("|")})(?:s)?(?![\\wÀ-ÿ])`,
+        "gi",
+      );
+      const replaced = part.replace(pattern, (match) => {
+        const idx = placeholders.length;
+        placeholders.push(
+          `<button type="button" class="amostra-ref species-ref" data-species-name="${match}">${match}</button>`,
+        );
+        return `@@SPECIESREF_${idx}@@`;
+      });
+      return replaced.replace(
+        /@@SPECIESREF_(\d+)@@/g,
+        (_, idx) => placeholders[Number(idx)],
+      );
+    })
+    .join("");
 }
 
 function buildEquipRefEntries(lang) {
@@ -118,14 +177,39 @@ function formatAmostraWithLinks(text) {
 
   if (typeof EQUIP_DATA !== "undefined" && Array.isArray(EQUIP_DATA.amostras)) {
     EQUIP_DATA.amostras.forEach((item) => {
-      if (!Array.isArray(item.matches) || !item.matches.length) return;
-      const pattern = new RegExp(`\\b(${item.matches.join("|")})\\b`, "gi");
-      result = result.replace(pattern, (match) => {
-        const dualAttr = isAlsoFishSpecies(match)
-          ? ` data-dual-species="${match}"`
-          : "";
-        return `<button type="button" class="amostra-ref" data-equip-subtab="amostras" data-amostra-id="${item.id}"${dualAttr}>${match}</button>`;
+      const terms = new Set();
+      if (Array.isArray(item.matches)) {
+        item.matches.forEach((m) => m && terms.add(m.trim()));
+      }
+      const nameObj = item.name || item.nome || {};
+      [nameObj.pt, nameObj.en].forEach((n) => {
+        if (!n) return;
+        const clean = stripHtmlTags(n)
+          .replace(/\s*\([^)]*\)/g, "")
+          .trim();
+        if (clean.length >= 4) terms.add(clean);
+        clean.split(/\s*\/\s*/).forEach((p) => {
+          if (p.trim().length >= 4) terms.add(p.trim());
+        });
       });
+      if (!terms.size) return;
+      const sorted = Array.from(terms).sort((a, b) => b.length - a.length);
+      const pattern = new RegExp(
+        `(?<![\\wÀ-ÿ])(${sorted.map(escapeRegExp).join("|")})(?:s)?(?![\\wÀ-ÿ])`,
+        "gi",
+      );
+      const parts = result.split(/(<[^>]+>)/g);
+      result = parts
+        .map((part) => {
+          if (part.startsWith("<")) return part;
+          return part.replace(pattern, (match) => {
+            const dualAttr = isAlsoFishSpecies(match)
+              ? ` data-dual-species="${match}"`
+              : "";
+            return `<button type="button" class="amostra-ref" data-equip-subtab="amostras" data-amostra-id="${item.id}"${dualAttr}>${match}</button>`;
+          });
+        })
+        .join("");
     });
   }
 
@@ -138,6 +222,9 @@ function formatAmostraWithLinks(text) {
         let seg = part;
         EQUIP_DATA.iscos.forEach((item) => {
           const terms = new Set();
+          if (Array.isArray(item.matches)) {
+            item.matches.forEach((m) => m && terms.add(m.trim()));
+          }
           const nameObj = item.nome || item.name || {};
           [nameObj[lang], nameObj.pt, nameObj.en, item.nomeAlt].forEach((n) => {
             if (!n) return;
@@ -152,7 +239,7 @@ function formatAmostraWithLinks(text) {
           if (!terms.size) return;
           const sorted = Array.from(terms).sort((a, b) => b.length - a.length);
           const pattern = new RegExp(
-            `(?<![\\wÀ-ÿ])(${sorted.map(escapeRegExp).join("|")})(?![\\wÀ-ÿ])`,
+            `(?<![\\wÀ-ÿ])(${sorted.map(escapeRegExp).join("|")})(?:s)?(?![\\wÀ-ÿ])`,
             "gi",
           );
           seg = seg.replace(pattern, (match) => {
@@ -200,7 +287,7 @@ function formatMontagemWithLinks(text, lang) {
             : "";
 
         const pattern = new RegExp(
-          `${prefixGuard}(?<![\\wÀ-ÿ])(${escapeRegExp(term)})(?![\\wÀ-ÿ])`,
+          `${prefixGuard}(?<![\\wÀ-ÿ])(${escapeRegExp(term)})(?:s)?(?![\\wÀ-ÿ])`,
           "gi",
         );
 
@@ -460,7 +547,7 @@ function jumpToAmostra(amostraId, targetSubtab = "amostras") {
 document.addEventListener("mouseover", (e) => {
   if (tooltipLockedTrigger) return;
   const btn = e.target.closest(".amostra-ref");
-  if (btn) {
+  if (btn && !btn.classList.contains("species-ref")) {
     showAmostraTooltip(
       btn,
       btn.dataset.amostraId,
@@ -473,7 +560,7 @@ document.addEventListener("mouseover", (e) => {
 document.addEventListener("mouseout", (e) => {
   if (tooltipLockedTrigger) return;
   const btn = e.target.closest(".amostra-ref");
-  if (btn) {
+  if (btn && !btn.classList.contains("species-ref")) {
     hideAmostraTooltip();
   }
 });
@@ -481,7 +568,7 @@ document.addEventListener("mouseout", (e) => {
 document.addEventListener("focusin", (e) => {
   if (tooltipLockedTrigger) return;
   const btn = e.target.closest(".amostra-ref");
-  if (btn) {
+  if (btn && !btn.classList.contains("species-ref")) {
     showAmostraTooltip(
       btn,
       btn.dataset.amostraId,
@@ -494,7 +581,7 @@ document.addEventListener("focusin", (e) => {
 document.addEventListener("focusout", (e) => {
   if (tooltipLockedTrigger) return;
   const btn = e.target.closest(".amostra-ref");
-  if (btn) {
+  if (btn && !btn.classList.contains("species-ref")) {
     hideAmostraTooltip(0);
   }
 });
@@ -518,6 +605,18 @@ document.addEventListener(
         jumpToAmostra(
           choiceBtn.dataset.id,
           choiceBtn.dataset.subtab || "amostras",
+        );
+      }
+      return;
+    }
+
+    const spBtn = e.target.closest(".species-ref");
+    if (spBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (typeof window.jumpToSpecies === "function") {
+        window.jumpToSpecies(
+          spBtn.dataset.speciesName || spBtn.textContent.trim(),
         );
       }
       return;

@@ -1,5 +1,5 @@
 // =========================================================
-// MARÉS & LUAS: Cálculo astronómico, estado e links locais
+// MARÉS & LUAS: Cálculo harmónico (Aveiro) e links locais
 // =========================================================
 
 function formatHourMinute(totalHours) {
@@ -13,6 +13,28 @@ function formatHourMinute(totalHours) {
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
+// Constituintes harmónicas calibradas para o Porto de Aveiro (Barra)
+// [velocidade (°/h), amplitude (m), ângulo astronómico J2000 V0 (°), fase local g (°)]
+const AVEIRO_HARMONICS = [
+  [28.9841042, 1.08, 124.2992, 75.115], // M2
+  [30.0, 0.38, 0.0, 95.355], // S2
+  [28.4397295, 0.22, -10.6641, 63.287], // N2
+  [15.0410686, 0.08, 10.4661, 64.969], // K1
+  [13.9430356, 0.07, -246.1669, 318.253], // O1
+  [57.9682084, 0.06, 248.5984, 191.023], // M4
+];
+
+function getAveiroTideDerivative(hoursSince2000Utc) {
+  const deg2rad = Math.PI / 180;
+  let dh = 0;
+  for (let i = 0; i < AVEIRO_HARMONICS.length; i++) {
+    const [speed, amp, v0, g] = AVEIRO_HARMONICS[i];
+    const angleRad = (v0 + speed * hoursSince2000Utc - g) * deg2rad;
+    dh -= amp * (speed * deg2rad) * Math.sin(angleRad);
+  }
+  return dh;
+}
+
 function getMoonAndTideInfo(lang = "pt") {
   const now = new Date();
   const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
@@ -21,41 +43,73 @@ function getMoonAndTideInfo(lang = "pt") {
     ((((now.getTime() - knownNewMoon) % synodicMonth) + synodicMonth) %
       synodicMonth) /
     synodicMonth;
-  const lunarAgeDays = phaseRatio * 29.530588853;
 
   const springTide =
     phaseRatio < 0.0625 ||
     phaseRatio >= 0.9375 ||
     (phaseRatio >= 0.4375 && phaseRatio < 0.5625);
 
-  const tidePeriodHours = 12.4206;
-  const halfPeriod = tidePeriodHours / 2;
-  const currentHours = now.getHours() + now.getMinutes() / 60;
-  const highWaterOffset = (lunarAgeDays * 0.812 + 2.25) % tidePeriodHours;
-  let hoursSinceHigh = (currentHours - highWaterOffset) % tidePeriodHours;
-  if (hoursSinceHigh < 0) hoursSinceHigh += tidePeriodHours;
+  const epoch2000Utc = Date.UTC(2000, 0, 1, 0, 0, 0);
+  const startOfDayLocal = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate(),
+    0,
+    0,
+    0,
+    0,
+  );
+  const startHoursUtc = (startOfDayLocal.getTime() - epoch2000Utc) / 3600000;
+  const nowHoursUtc = (now.getTime() - epoch2000Utc) / 3600000;
 
-  const tideCyclePos = hoursSinceHigh / tidePeriodHours;
+  const events = [];
+  let prevDh = null;
+  for (let m = -30; m <= 24 * 60 + 30; m++) {
+    const hUtc = startHoursUtc + m / 60;
+    const curDh = getAveiroTideDerivative(hUtc);
+    if (prevDh !== null) {
+      if (prevDh > 0 && curDh <= 0) {
+        const exactMin = m - 1 + prevDh / (prevDh - curDh);
+        if (exactMin >= 0 && exactMin < 24 * 60) {
+          events.push({ time: exactMin / 60, type: "HW" });
+        }
+      } else if (prevDh < 0 && curDh >= 0) {
+        const exactMin = m - 1 + -prevDh / (curDh - prevDh);
+        if (exactMin >= 0 && exactMin < 24 * 60) {
+          events.push({ time: exactMin / 60, type: "LW" });
+        }
+      }
+    }
+    prevDh = curDh;
+  }
+
+  const curDhNow = getAveiroTideDerivative(nowHoursUtc);
+  const dhIn15Min = getAveiroTideDerivative(nowHoursUtc + 0.25);
+  const dh15MinAgo = getAveiroTideDerivative(nowHoursUtc - 0.25);
+
   let tideStatePt = "";
   let tideStateEn = "";
   let tideTipPt = "";
   let tideTipEn = "";
 
-  if (tideCyclePos < 0.08 || tideCyclePos > 0.92) {
+  if ((dh15MinAgo > 0 && dhIn15Min <= 0) || (curDhNow >= 0 && dhIn15Min < 0)) {
     tideStatePt = "Preia-mar (estofa) ⏸";
     tideStateEn = "High tide (slack) ⏸";
     tideTipPt =
       "Maré cheia parada (reponto): a corrente abranda antes de virar. Ótimo momento nos molhes, canais e praias antes de começar a vazar.";
     tideTipEn =
       "High slack water: current slows down before turning. Great window along jetties, channels, and beaches before the ebb starts.";
-  } else if (tideCyclePos >= 0.42 && tideCyclePos <= 0.58) {
+  } else if (
+    (dh15MinAgo < 0 && dhIn15Min >= 0) ||
+    (curDhNow <= 0 && dhIn15Min > 0)
+  ) {
     tideStatePt = "Baixa-mar (estofa) ⏸";
     tideStateEn = "Low tide (slack) ⏸";
     tideTipPt =
       "Maré vazia parada (reponto): água no nível mínimo. Bom para pescar nos fundões e canais principais da Ria e preparar a enchente.";
     tideTipEn =
       "Low slack water: water at its lowest level. Good for deep channels in the lagoon and preparing for the incoming flood.";
-  } else if (tideCyclePos < 0.5) {
+  } else if (curDhNow < 0) {
     tideStatePt = "Maré a vazar (a descer) ↘";
     tideStateEn = "Ebbing tide (falling) ↘";
     tideTipPt =
@@ -70,19 +124,6 @@ function getMoonAndTideInfo(lang = "pt") {
     tideTipEn =
       "Fresh, oxygenated water pushing into the lagoon and surf, bringing feeding fish onto flats, creeks, and sandbars.";
   }
-
-  const events = [];
-  for (let k = -2; k <= 3; k++) {
-    const hw = highWaterOffset + k * tidePeriodHours;
-    if (hw >= 0 && hw < 24) {
-      events.push({ time: hw, type: "HW" });
-    }
-    const lw = hw + halfPeriod;
-    if (lw >= 0 && lw < 24) {
-      events.push({ time: lw, type: "LW" });
-    }
-  }
-  events.sort((a, b) => a.time - b.time);
 
   const scheduleParts = events.map((ev) => {
     const hhmm = formatHourMinute(ev.time);
@@ -115,12 +156,28 @@ function getMoonAndTideInfo(lang = "pt") {
         : "",
     note:
       lang === "pt"
-        ? "Est. Aveiro (interior da Ria atrasa +45 a +90 min)"
-        : "Est. Aveiro (inner lagoon lags +45 to +90 min)",
+        ? "Ref. Porto de Aveiro (Barra / S. Jacinto) · Espinho/Furadouro ~ -10 min · Murtosa/Bico ~ +45 min · Ovar/Carregal ~ +75 min"
+        : "Ref. Port of Aveiro (Inlet / S. Jacinto) · Espinho/Furadouro ~ -10 min · Murtosa/Bico ~ +45 min · Ovar/Carregal ~ +75 min",
     linkText: lang === "pt" ? "Tábua de Marés Aveiro ↗" : "Aveiro Tide Table ↗",
     seaLinkText:
       lang === "pt" ? "Ondulação & Vento (IPMA) ↗" : "Swell & Wind (IPMA) ↗",
   };
+}
+
+const RIVER_LOCAL_KEYS = [
+  "rio vouga",
+  "rio caima",
+  "rio agueda",
+  "poco de santiago",
+  "ponte de requeixo",
+];
+
+function isRiverLocal(localName) {
+  const normalized = (localName || "")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
+  return RIVER_LOCAL_KEYS.some((k) => normalized.includes(k));
 }
 
 const TIDE_SLUG_RULES = [
@@ -135,11 +192,14 @@ const TIDE_SLUG_RULES = [
   },
   { keys: ["vagueira"], slug: "vagueira" },
   { keys: ["furadouro", "tijosa"], slug: "furadouro" },
-  { keys: ["esmoriz"], slug: "esmoriz" },
+  { keys: ["esmoriz", "cortegaca"], slug: "esmoriz" },
   { keys: ["espinho"], slug: "espinho" },
-  { keys: ["cais do bico", "mourao", "pardelhas"], slug: "cais-do-bico" },
+  {
+    keys: ["cais do bico", "mourao", "pardelhas", "cova do chegado"],
+    slug: "cais-do-bico",
+  },
   { keys: ["pardilho", "ribeira da aldeia"], slug: "pardilho" },
-  { keys: ["ovar", "cova do chegado", "torrao"], slug: "ovar" },
+  { keys: ["ovar", "torrao"], slug: "ovar" },
   { keys: ["estarreja"], slug: "estarreja" },
   { keys: ["salreu"], slug: "salreu" },
   { keys: ["canelas"], slug: "canelas" },
@@ -161,9 +221,11 @@ const TIDE_SLUG_RULES = [
 ];
 
 function getLocalTideUrl(localName) {
+  if (isRiverLocal(localName)) return "";
+
   const normalized = (localName || "")
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[̀-ͯ]/g, "")
     .toLowerCase();
 
   const match = TIDE_SLUG_RULES.find((rule) =>
@@ -171,6 +233,34 @@ function getLocalTideUrl(localName) {
   );
   const slug = match ? match.slug : "aveiro";
   return `https://tabuademares.com/pt/aveiro/${slug}#_mares`;
+}
+
+function hideRiverTideButtons(root = document) {
+  const links = root.querySelectorAll(
+    'a[href*="tabuademares.com"], a[href=""]',
+  );
+  links.forEach((a) => {
+    if (a.closest("#tide-moon-bar")) return;
+    const card = a.closest("article, .card, .local-card, section, li, div");
+    const cardText = card ? card.textContent : "";
+    const href = a.getAttribute("href") || "";
+    if (href === "" || isRiverLocal(cardText)) {
+      a.remove();
+    }
+  });
+}
+
+if (typeof document !== "undefined") {
+  const observer = new MutationObserver(() => hideRiverTideButtons(document));
+  if (document.body) {
+    hideRiverTideButtons(document);
+    observer.observe(document.body, { childList: true, subtree: true });
+  } else {
+    document.addEventListener("DOMContentLoaded", () => {
+      hideRiverTideButtons(document);
+      observer.observe(document.body, { childList: true, subtree: true });
+    });
+  }
 }
 
 function renderTideBar(anchorEl) {
