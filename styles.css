@@ -1153,15 +1153,11 @@ footer a {
   opacity: 0.82;
 }
 
-/* --- Media Queries --- */
-@media (max-width: 39.99rem) {
-  .peixe summary {
-    grid-template-columns: 1fr auto auto;
-  }
-  .peixe summary::after {
-    grid-column: 3;
-    grid-row: 1 / span 2;
-  }
+.local-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 
 @media (min-width: 40rem) {
@@ -1176,6 +1172,14 @@ footer a {
     grid-column: auto;
     grid-row: auto;
     text-align: center;
+  }
+
+  .peixe summary {
+    grid-template-columns: 1fr auto auto;
+  }
+  .peixe summary::after {
+    grid-column: 3;
+    grid-row: 1 / span 2;
   }
 }
 

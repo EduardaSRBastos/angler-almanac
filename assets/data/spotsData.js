@@ -16,8 +16,6 @@ Tainha|Mai-Out|Durante o dia|Corrente moderada|Pão, larvas de mosca|-|Natural|P
 # Salobra | Cais do Carregal (Ovar)
 Robalo|Out-Dez e Mar-Abr|Amanhecer / noite|Maré a subir ou a descer|Camarão, sardinha|Vinil, minnow|Natural / artificial|Spinning ou pesca ao fundo|Recolha lenta junto às margens|36|Baixa
 Tainha|Mai-Out|Durante o dia|Corrente moderada|Pão, larvas de mosca|-|Natural|Pesca à bóia|Engodar pouco e deixar derivar|20|Baixa
-# Salobra | Cais da Cova do Chegado (Ovar)
-Robalo|Out-Dez e Mar-Abr|Amanhecer / entardecer|Perto da maré-cheia ou maré-vazia|Camarão, sardinha|Minnow, vinil|Natural / artificial|Spinning ou pesca ao fundo|Recolha lenta|36|Baixa
 # Salobra | Cais do Torrão (Válega, Ovar)
 Robalo|Out-Dez e Mar-Abr|Amanhecer / entardecer|Maré a subir ou a descer|Camarão, sardinha|Minnow, vinil|Natural / artificial|Spinning ou pesca ao fundo|Recolha lenta|36|Baixa
 Dourada|Mai-Out|Manhã / fim da tarde|Maré a subir|Caranguejo, berbigão|-|Natural|Pesca ao fundo com chumbo|Isco quieto no fundo|19|Baixa
@@ -28,9 +26,11 @@ Dourada|Mai-Nov|Fim da tarde / noite|Maré a subir ou a descer|Caranguejo, amêi
 # Salobra | Cais da Ribeira da Aldeia (Pardilhó, Estarreja)
 Robalo|Out-Dez e Mar-Abr|Amanhecer / entardecer|Maré a subir ou a descer|Camarão, sardinha|Minnow, vinil|Natural / artificial|Spinning ou pesca ao fundo|Recolher com pausas|36|Baixa a média
 Tainha|Mai-Out|Durante o dia|Sem preferência definida|Pão, larvas de mosca|-|Natural|Pesca à bóia|Deriva natural|20|Baixa a média
-# Salobra | Cais da Ribeira do Mourão (Bunheiro, Murtosa)
+# Salobra | Cais da Ribeira do Mourão (Avanca, Estarreja)
 Robalo|Out-Dez e Mar-Abr|Amanhecer / entardecer|Perto da maré-cheia ou maré-vazia|Camarão, sardinha|Vinil|Natural / artificial|Spinning ou pesca ao fundo|Recolha lenta|36|Baixa a média
 Tainha|Mai-Out|Durante o dia|Sem preferência definida|Pão, massa|-|Natural|Pesca à bóia|Engodar pouco e deixar derivar|20|Baixa a média
+# Salobra | Cais da Cova do Chegado (Murtosa)
+Robalo|Out-Dez e Mar-Abr|Amanhecer / entardecer|Perto da maré-cheia ou maré-vazia|Camarão, sardinha|Minnow, vinil|Natural / artificial|Spinning ou pesca ao fundo|Recolha lenta|36|Baixa
 # Salobra | Cais da Ribeira de Pardelhas (Murtosa)
 Robalo|Out-Dez e Mar-Abr|Amanhecer / entardecer|Perto da maré-cheia ou maré-vazia|Camarão, sardinha|Vinil, minnow|Natural / artificial|Spinning ou pesca ao fundo|Recolher lentamente|36|Baixa a média
 # Salobra | Cais do Bico (Murtosa)
@@ -108,7 +108,7 @@ Achigã|Mai-Out|Amanhecer / entardecer|Águas calmas / estruturas|Minhoca-da-ter
 Barbo-comum|Abr-Out|Amanhecer / fim da tarde|Corrente moderada|Minhoca-da-terra, milho, asticot|-|Natural|Pesca ao fundo ou bóia|Isco parado nos poços fundos|20|Boa
 Truta-fário|Mar-Jul|Amanhecer / entardecer|Corrente oxigenada|Minhoca-da-terra|Colher rotativa, pequeno minnow|Natural / artificial|Spinning ultraligeiro ou bóia|Lançar a montante e recolher com a corrente|19|Média
 Escalo-do-norte|Abr-Set|Durante o dia / fim da tarde|Corrente suave a moderada|Asticot, pão, gafanhoto|Pequena colher|Natural / artificial|Bóia ligeira ou spinning|Deriva natural à superfície / meia-água|12|Boa
-# Doce / rio | Rio Caima - Vale de Cambra / Sever do Vouga
+# Doce / rio | Rio Caima - Telhadela (Albergaria-a-Velha)
 Truta-fário|Mar-Jul|Amanhecer / entardecer|Corrente oxigenada|Minhoca-da-terra|Colher rotativa, pequeno minnow|Natural / artificial|Spinning ultraligeiro ou bóia|Lançar a montante e recolher com a corrente|19|Média
 Barbo-comum|Abr-Out|Amanhecer / fim da tarde|Corrente moderada|Minhoca-da-terra, milho, asticot|-|Natural|Pesca ao fundo ou bóia|Isco parado nos poços|20|Média
 Escalo-do-norte|Abr-Set|Durante o dia / fim da tarde|Corrente suave a moderada|Asticot, pão, gafanhoto|Pequena colher|Natural / artificial|Bóia ligeira ou spinning|Deriva natural à superfície / meia-água|12|Boa
