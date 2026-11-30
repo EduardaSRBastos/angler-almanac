@@ -1138,6 +1138,10 @@ footer a {
   line-height: 1.45;
 }
 
+.cana-use-list em {
+  font-weight: bold;
+}
+
 .cana-inline-link {
   color: var(--channel);
   font-weight: 600;

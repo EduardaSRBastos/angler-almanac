@@ -12,31 +12,31 @@ EQUIP_DATA.manuseamento = [
       en: "Handling & Release",
     },
     desc: {
-      pt: "Procedimentos essenciais para libertar exemplares juvenis, fora de medida ou destinados a devolução com máxima taxa de sobrevivência.",
-      en: "Essential steps to release undersized or unwanted fish with the highest possible survival rate.",
+      pt: "Procedimentos essenciais em mar, ria ou rio para libertar exemplares juvenis, fora de medida ou destinados a devolução com máxima taxa de sobrevivência.",
+      en: "Essential steps in sea, lagoon, or river fishing to release undersized or unwanted fish with the highest possible survival rate.",
     },
     uso: {
-      pt: "Mãos molhadas: Molhar sempre as mãos antes de tocar no peixe para não remover o muco protetor da pele.\nSegurar corretamente: Apoiar o corpo na horizontal sem apertar as guelras nem pendurar peixes pesados apenas pelo maxilar.\nDesanzolar: Usar alicate de bicos longos ou desembuchador; se o anzol estiver engolido muito fundo, cortar o estralho o mais rente possível à boca em vez de puxar.\nReanimação: Segurar o peixe dentro de água voltado contra a corrente até recuperar o equilíbrio e nadar sozinho.",
-      en: "Wet hands: Always wet your hands before touching the fish to preserve its protective slime coat.\nProper support: Support the body horizontally without squeezing the gills or hanging heavy fish solely by the jaw.\nUnhooking: Use long-nose pliers or a disgorger; if swallowed deeply, cut the leader as close to the mouth as possible instead of pulling.\nReviving: Hold the fish upright in the water facing into the current until it regains balance and swims off strongly.",
+      pt: "Mãos molhadas e camaroeiro: Molhar sempre as mãos antes de tocar no peixe e usar camaroeiro de rede emborrachada para não remover o muco protetor (crítico em trutas e ciprinídeos de rio).\nSegurar corretamente: Apoiar o corpo na horizontal sem apertar as guelras nem pendurar peixes pesados apenas pelo maxilar.\nDesanzolar: Usar anzóis sem barbela (obrigatórios em muitas zonas de pesca em rio) e alicate de bicos longos ou desembuchador; se o anzol estiver engolido muito fundo, cortar o estralho rente à boca em vez de puxar.\nReanimação: Segurar o peixe dentro de água voltado contra a corrente até recuperar o equilíbrio e nadar sozinho.",
+      en: "Wet hands & rubber net: Always wet your hands before touching the fish and use a rubberized landing net to preserve its protective slime coat (critical for river trout and cyprinids).\nProper support: Support the body horizontally without squeezing the gills or hanging heavy fish solely by the jaw.\nUnhooking: Use barbless hooks (mandatory in many river fishing zones) and long-nose pliers or a disgorger; if swallowed deeply, cut the leader flush with the mouth instead of pulling.\nReviving: Hold the fish upright in the water facing into the current until it regains balance and swims off strongly.",
     },
   },
   {
     id: "marcacao-barbatana",
     nome: {
-      pt: "Marcação Obrigatória (Corte da Barbatana Caudal)",
-      en: "Mandatory Marking (Tail Fin Clipping — PT Law)",
+      pt: "Marcação Obrigatória (Corte da Barbatana Caudal - Mar e Ria)",
+      en: "Mandatory Marking (Tail Fin Clipping - Sea & Lagoon)",
     },
     tipo: {
-      pt: "Obrigação Legal (Portaria n.º 14/2014)",
-      en: "Legal Requirement (Ordinance No. 14/2014)",
+      pt: "Obrigação Legal (DL n.º 101/2013 e Portaria n.º 14/2014)",
+      en: "Legal Requirement (Decree-Law 101/2013 & Ord. 14/2014)",
     },
     desc: {
-      pt: "Na pesca lúdica em Portugal, todos os exemplares retidos têm de ser marcados imediatamente após a captura para impedir a sua comercialização ilegal.",
-      en: "Under Portuguese recreational fishing law, all retained fish must be marked immediately upon capture to prevent illegal sale.",
+      pt: "Na pesca lúdica em águas marítimas e salobras, os exemplares retidos têm de ser marcados imediatamente para impedir a venda ilegal.",
+      en: "In marine and brackish recreational fishing, retained specimens must be marked immediately to prevent illegal sale.",
     },
     uso: {
-      pt: "Quando cortar: Imediatamente após decidir reter o peixe (depois de confirmar que cumpre o tamanho mínimo legal).\nComo cortar: Efetuar um corte nítido na barbatana caudal (cauda) que retire ou separe uma porção visível da barbatana.\nCuidado na medição: Nunca cortar a ponta mais comprida da cauda de forma a encurtar o peixe abaixo do tamanho mínimo legal durante uma fiscalização.",
-      en: "When to clip: Immediately after deciding to keep the fish (once verified above the minimum legal size).\nHow to clip: Make a clean cut in the caudal (tail) fin removing or separating a visible portion of the fin.\nMeasurement caution: Never trim the longest tip of the tail in a way that reduces total length below the legal minimum during inspection.",
+      pt: "Onde se aplica: Obrigatório na pesca embarcada, submarina e apeada em mar ou ria. Não se aplica à pesca lúdica em águas interiores (rios e albufeiras).\nQuando cortar: Imediatamente após decidir reter o peixe (depois de confirmar que cumpre o tamanho mínimo legal).\nComo cortar: Efetuar um corte nítido na barbatana caudal (cauda) que retire ou separe uma porção visível da barbatana.\nCuidado na medição: Nunca cortar a ponta mais comprida da cauda de forma a encurtar o peixe abaixo do tamanho mínimo legal durante uma fiscalização.",
+      en: "Where it applies: Mandatory in boat, spearfishing, and shore fishing in sea or brackish waters. Does not apply to inland freshwater fishing (rivers and reservoirs).\nWhen to clip: Immediately after deciding to keep the fish (once verified above the minimum legal size).\nHow to clip: Make a clean cut in the caudal (tail) fin removing or separating a visible portion of the fin.\nMeasurement caution: Never trim the longest tip of the tail in a way that reduces total length below the legal minimum during inspection.",
     },
   },
   {
@@ -54,15 +54,15 @@ EQUIP_DATA.manuseamento = [
       en: "Dispatching and bleeding fish right after capture prevents prolonged suffering and stops lactic acid buildup that spoils flavor and texture.",
     },
     uso: {
-      pt: "Abate cerebral: Perfurar o cérebro de forma rápida e firme (logo acima e atrás do olho) com um espigão (ikejime) ou faca pontiaguda.\nSangria: Cortar a membrana das guelras ou a base da garganta logo após o abate cerebral.\nEscoamento: Deixar o peixe sangrar dentro de um balde com água do mar limpa durante 5 a 10 minutos antes de guardar.",
-      en: "Brain spike: Pierce the brain swiftly and firmly (just above and behind the eye) using an ikejime spike or pointed knife.\nBleeding: Cut the gill arches or throat latch immediately after brain spiking.\nRinsing: Let the fish bleed out in a bucket of clean seawater for 5 to 10 minutes before storing.",
+      pt: "Abate cerebral: Perfurar o cérebro de forma rápida e firme (logo acima e atrás do olho) com um espigão (ikejime) ou faca pontiaguda.\nSangria: Cortar a membrana das guelras ou a base da garganta logo após o abate cerebral.\nEscoamento: Deixar o peixe sangrar dentro de um balde com água limpa do local (água salgada no mar/ria ou água fria no rio) durante 5 a 10 minutos antes de guardar.",
+      en: "Brain spike: Pierce the brain swiftly and firmly (just above and behind the eye) using an ikejime spike or pointed knife.\nBleeding: Cut the gill arches or throat latch immediately after brain spiking.\nRinsing: Let the fish bleed out in a bucket of clean local water (seawater at sea/lagoon or cold water at the river) for 5 to 10 minutes before storing.",
     },
   },
   {
     id: "conservacao-transporte",
     nome: {
-      pt: "Conservação e Transporte na Praia ou Ria",
-      en: "Chilling & Transport on Beach or Lagoon",
+      pt: "Conservação e Transporte (Praia, Ria ou Rio)",
+      en: "Chilling & Transport (Beach, Lagoon, or River)",
     },
     tipo: {
       pt: "Segurança Alimentar",
@@ -73,8 +73,8 @@ EQUIP_DATA.manuseamento = [
       en: "Maintaining the cold chain from the fishing spot to home keeps fish firm, fresh, and safe to eat even on warm days.",
     },
     uso: {
-      pt: "Mala térmica: Guardar o peixe já sangrado numa geleira ou saco isotérmico com placas de gelo.\nEvitar água doce: Não deixar o peixe submerso em água doce do gelo derretido (amolece a carne e altera o sabor).\nSem geleira: Manter à sombra, coberto com um pano grosso humedecido em água salgada e longe do sol direto.",
-      en: "Cooler box: Store bled fish inside an insulated cooler or bag with ice packs.\nAvoid freshwater: Do not leave fish soaking in melted freshwater (it softens the flesh and dulls flavor).\nNo cooler available: Keep in the shade, covered with a thick cloth dampened with seawater away from direct sun.",
+      pt: "Mala térmica: Guardar o peixe já sangrado numa geleira ou saco isotérmico com placas de gelo.\nEvitar água estagnada: Não deixar o peixe submerso em água morna ou água doce do gelo derretido (amolece a carne e acelera a degradação).\nSem geleira: Manter à sombra, longe do sol direto, coberto com um pano grosso humedecido em água fresca do local.",
+      en: "Cooler box: Store bled fish inside an insulated cooler or bag with ice packs.\nAvoid stagnant water: Do not leave fish soaking in warm water or melted ice water (it softens the flesh and speeds spoilage).\nNo cooler available: Keep in the shade away from direct sun, covered with a thick cloth dampened with cool local water.",
     },
   },
 ];

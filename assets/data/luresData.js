@@ -12,12 +12,12 @@ EQUIP_DATA.amostras = [
       en: "Rigid baitfish imitation with a front lip that wobbles on retrieve.",
     },
     desc: {
-      pt: "A pala frontal faz a amostra mergulhar e nadar com um movimento sinuoso (wobbling) ao recolher. Excelente para explorar canais, molhes e zonas de rebentação.",
-      en: "The front diving lip makes the lure dive and swim with a tight wobble when retrieved. Ideal for channels, jetties, and surf zones.",
+      pt: "A pala frontal faz a amostra mergulhar e nadar com um movimento sinuoso (wobbling) ao recolher. Excelente para explorar canais, molhes, zonas de rebentação e margens de rio.",
+      en: "The front diving lip makes the lure dive and swim with a tight wobble when retrieved. Ideal for channels, jetties, surf zones, and riverbanks.",
     },
     use: {
-      pt: "Robalo, baila · Recolha contínua lenta com pausas ou pequenos toques de ponteira (twitching).",
-      en: "Sea bass, spotted bass · Slow steady retrieve with pauses or light rod twitches.",
+      pt: "Robalo, baila, achigã, truta-fário · Recolha contínua lenta com pausas ou pequenos toques de ponteira (twitching).",
+      en: "Sea bass, spotted bass, largemouth bass, brown trout · Slow steady retrieve with pauses or light rod twitches.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M18 32 L6 24 M18 32 L6 40" stroke-width="1.5"/>
@@ -31,24 +31,27 @@ EQUIP_DATA.amostras = [
   },
   {
     id: "vinil",
-    matches: ["vinil"],
-    name: { pt: "Vinil (Soft Bait)", en: "Soft Plastic (Shad / Grub)" },
+    matches: ["vinil", "senko", "grub", "shad"],
+    name: {
+      pt: "Vinil (Shad / Senko / Grub)",
+      en: "Soft Plastic (Shad / Senko / Grub)",
+    },
     tag: {
-      pt: "Amostra flexível com cabeça plombada",
-      en: "Soft lure on jighead",
+      pt: "Amostra flexível de silicone",
+      en: "Supple silicone soft lure",
     },
     decathlonUrl: "https://www.decathlon.pt/search?Ntt=vinil+pesca",
     short: {
-      pt: "Corpo macio em silicone montado numa cabeça plombada (jighead) com vibração natural.",
-      en: "Supple silicone body rigged on a weighted jighead with natural tail action.",
+      pt: "Corpo macio em silicone (shad, senko ou grub) montado em cabeça plombada ou anzol Texas.",
+      en: "Supple silicone body (shad, senko, or grub) rigged on a jighead or weedless Texas hook.",
     },
     desc: {
-      pt: "A cauda em pá (paddle tail) ou afilada vibra intensamente mesmo a velocidades muito baixas, permitindo pescar rente ao fundo sem prender facilmente.",
-      en: "The paddle or tapered tail vibrates even at ultra-slow speeds, letting you work close to the bottom with reduced snag risk.",
+      pt: "Vibra ou ondula mesmo a velocidades muito baixas ou em queda livre, permitindo pescar rente ao fundo, estruturas e vegetação sem prender facilmente.",
+      en: "Vibrates or shimmies at ultra-slow speeds or on the fall, letting you work close to the bottom, cover, and weeds with minimal snag risk.",
     },
     use: {
-      pt: "Robalo, linguado, baila · Recolha linear junto ao fundo ou dentes de serra (levantar e deixar cair).",
-      en: "Sea bass, flounder · Slow bottom-hugging retrieve or lift-and-drop.",
+      pt: "Robalo, linguado, baila, achigã, truta-fário · Recolha linear junto ao fundo, dentes de serra ou queda livre junto a obstáculos.",
+      en: "Sea bass, flounder, largemouth bass, brown trout · Slow bottom-hugging retrieve, lift-and-drop, or free-fall near cover.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M26 32 C26 22, 42 22, 44 32 C42 42, 26 42, 26 32 Z" fill="var(--channel)" fill-opacity="0.35"/>
@@ -60,22 +63,28 @@ EQUIP_DATA.amostras = [
   },
   {
     id: "passeante",
-    matches: ["passeante"],
-    name: { pt: "Passeante (Topwater)", en: "Topwater Stickbait" },
-    tag: { pt: "Amostra de superfície", en: "Surface walk-the-dog lure" },
+    matches: ["passeante", "popper"],
+    name: {
+      pt: "Passeante / Popper (Superfície)",
+      en: "Topwater Stickbait / Popper",
+    },
+    tag: {
+      pt: "Amostra de superfície",
+      en: "Surface walk-the-dog / popping lure",
+    },
     decathlonUrl:
       "https://www.decathlon.pt/search?Ntt=amostra+superficie+pesca",
     short: {
-      pt: "Amostra flutuante sem pala que desliza em ziguezague à superfície da água.",
-      en: "Lipless floating lure designed to zig-zag across the water surface.",
+      pt: "Amostra flutuante que desliza em ziguezague (passeante) ou projeta salpicos (popper) à superfície.",
+      en: "Floating surface lure that zig-zags (stickbait) or spits water splashes (popper).",
     },
     desc: {
-      pt: "Trabalhada com toques rítmicos de ponteira (técnica 'walking the dog'), cria um rasto ruidoso à superfície que provoca ataques explosivos de predadores.",
-      en: "Worked with rhythmic rod twitches ('walking the dog'), it creates a noisy surface wake that triggers explosive predator strikes.",
+      pt: "Trabalhada com toques rítmicos de ponteira, cria um rasto ruidoso e bolhas à superfície que provocam ataques explosivos de predadores em águas pouco profundas.",
+      en: "Worked with rhythmic rod twitches, it creates a noisy surface wake and splashes that trigger explosive predator strikes in shallow water.",
     },
     use: {
-      pt: "Robalo · Amanhecer, entardecer ou águas calmas/ligeiramente encrespadas sobre fundos baixos.",
-      en: "Sea bass · Dawn, dusk, or calm-to-rippled water over shallow flats and jetties.",
+      pt: "Robalo, achigã · Amanhecer, entardecer ou águas calmas sobre fundos baixos, margens e vegetação submersa.",
+      en: "Sea bass, largemouth bass · Dawn, dusk, or calm water over shallow flats, banks, and weedbeds.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M10 18 Q 30 13, 50 18 T 90 18 T 130 18 T 170 18" stroke="var(--channel)" stroke-width="1.3" stroke-dasharray="3 3"/>
@@ -83,6 +92,38 @@ EQUIP_DATA.amostras = [
       <circle cx="42" cy="29" r="2.8" fill="currentColor"/>
       <path d="M76 41 L76 49 M76 49 L71 54 M76 49 L81 54" stroke-width="1.6"/>
       <path d="M132 41 L132 49 M132 49 L127 54 M132 49 L137 54" stroke-width="1.6"/>
+    </svg>`,
+  },
+  {
+    id: "crankbait",
+    matches: ["crankbait", "spinnerbait"],
+    name: { pt: "Crankbait / Spinnerbait", en: "Crankbait / Spinnerbait" },
+    tag: {
+      pt: "Amostra de vibração intensa para água doce",
+      en: "High-vibration freshwater lure",
+    },
+    decathlonUrl:
+      "https://www.decathlon.pt/search?Ntt=crankbait+spinnerbait+pesca",
+    short: {
+      pt: "Amostra compacta com pala larga (crankbait) ou haste metálica com lâminas rotativas (spinnerbait).",
+      en: "Compact wide-lipped plug (crankbait) or wire-frame lure with spinning blades (spinnerbait).",
+    },
+    desc: {
+      pt: "Produz forte deslocação de água, vibração e reflexos mesmo em águas turvas, desviando-se bem de troncos, pedras e vegetação de rio ou barragem.",
+      en: "Displaces water with heavy thump and flash even in stained water, deflecting cleanly off wood, rocks, and river or reservoir cover.",
+    },
+    use: {
+      pt: "Achigã, barbo-comum, escalo-do-norte · Recolha contínua variando a velocidade junto a margens, troncos e estruturas.",
+      en: "Largemouth bass, Iberian barbel, northern chub · Steady retrieve varying speed along banks, timber, and structure.",
+    },
+    svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 34 L28 34"/>
+      <path d="M28 34 L12 46 L18 50 L32 38" fill="var(--channel)" fill-opacity="0.22"/>
+      <path d="M30 32 C54 14, 114 14, 146 32 C114 50, 54 50, 30 32 Z" fill="var(--channel)" fill-opacity="0.16"/>
+      <circle cx="48" cy="27" r="3.2" fill="currentColor"/>
+      <path d="M146 32 L162 22 L158 32 L162 42 Z" fill="var(--channel)" fill-opacity="0.25"/>
+      <path d="M74 45 L74 53 M74 53 L69 58 M74 53 L79 58" stroke-width="1.6"/>
+      <path d="M122 43 L122 51 M122 51 L117 56 M122 51 L127 56" stroke-width="1.6"/>
     </svg>`,
   },
   {
@@ -119,22 +160,22 @@ EQUIP_DATA.amostras = [
     matches: ["colher"],
     name: { pt: "Colher / Casting Jig", en: "Metal Spoon / Casting Jig" },
     tag: {
-      pt: "Amostra metálica de longo alcance",
-      en: "Long-casting metal lure",
+      pt: "Amostra metálica giratória, ondulante ou jig",
+      en: "Metal spinner, spoon, or casting jig",
     },
     decathlonUrl:
       "https://www.decathlon.pt/search?Ntt=colher+casting+jig+pesca",
     short: {
-      pt: "Lâmina metálica côncava ou compacta que reflete a luz e alcança grandes distâncias de lançamento.",
-      en: "Concave or compact metal blade that flashes light and achieves extreme casting distances.",
+      pt: "Lâmina metálica giratória, ondulante ou compacta que reflete a luz e vibra na corrente.",
+      en: "Spinning, wobbling, or compact metal blade that flashes light and vibrates in current.",
     },
     desc: {
-      pt: "A forma hidrodinâmica corta o vento e produz reflexos intensos e vibração errática durante a recolha ou na queda livre.",
-      en: "Its aerodynamic profile cuts through headwinds and creates intense flash and erratic flutter on retrieve or free-fall.",
+      pt: "No mar alcança grandes distâncias de lançamento; nos rios as colheres giratórias e ondulantes trabalham muito bem em correntes e poços oxigenados.",
+      en: "At sea it achieves long casting distances; in rivers inline spinners and spoons excel in currents and oxygenated pools.",
     },
     use: {
-      pt: "Cavala, robalo, baila · Recolha rápida à superfície/meia-água ou dente de serra.",
-      en: "Mackerel, sea bass · Fast surface/mid-water retrieve or vertical/diagonal jigging.",
+      pt: "Cavala, robalo, baila, truta-fário, escalo-do-norte · Recolha contínua a meia-água, contra a corrente ou dente de serra.",
+      en: "Mackerel, sea bass, brown trout, northern chub · Steady mid-water retrieve, against current, or jigging.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="28" cy="32" r="4"/>

@@ -1,5 +1,7 @@
 // --- Mapa Interativo SVG ---
 const COORDS = {
+  "Praia de Espinho (Espinho)": [41.0075, -8.6472],
+  "Praia de Cortegaça (Ovar)": [40.9415, -8.6592],
   "Cais da Tijosa / Canal de Ovar (Ovar)": [40.8615, -8.651],
   "Cais do Carregal (Ovar)": [40.8481, -8.6582],
   "Cais da Cova do Chegado (Ovar)": [40.8355, -8.663],
@@ -27,7 +29,42 @@ const COORDS = {
   "Molhe Sul da Barra / Costa Nova (Ílhavo)": [40.6422, -8.7525],
   "Molhes da Costa Nova (Ílhavo)": [40.612, -8.7565],
   "Praia da Barra / Costa Nova (Ílhavo)": [40.6285, -8.752],
+  "Rio Vouga - Macinhata do Vouga / Carvoeiro (Águeda)": [40.6742, -8.4585],
+  "Rio Caima - Vale de Cambra / Sever do Vouga": [40.8245, -8.389],
+  "Rio Águeda - Ponte de Requeixo / Óis da Ribeira (Águeda)": [
+    40.5865, -8.4995,
+  ],
 };
+
+function normalizeLocalKey(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[-–-]/g, " ")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function getCoordByLocalName(localName) {
+  if (!localName) return null;
+  if (COORDS[localName]) return COORDS[localName];
+
+  const target = normalizeLocalKey(localName);
+  if (!target) return null;
+
+  for (const [key, coords] of Object.entries(COORDS)) {
+    const normKey = normalizeLocalKey(key);
+    if (
+      normKey === target ||
+      normKey.includes(target) ||
+      target.includes(normKey)
+    ) {
+      return coords;
+    }
+  }
+  return null;
+}
 
 function geoToSvg(lat, lon) {
   const minLat = 40.595,
@@ -39,18 +76,30 @@ function geoToSvg(lat, lon) {
   return [Math.round(x), Math.round(y)];
 }
 
+const MIN_MAP_W = 420;
+const MAX_MAP_W = 1100;
 let mapView = { x: 0, y: 0, w: 600, h: 420 };
-const BOUNDS = { minX: -150, maxX: 850, minY: -180, maxY: 650 };
+const BOUNDS = { minX: 0, maxX: 1400, minY: -220, maxY: 500 };
 
 function clampView() {
-  mapView.x = Math.max(
-    BOUNDS.minX,
-    Math.min(BOUNDS.maxX - mapView.w, mapView.x),
-  );
-  mapView.y = Math.max(
-    BOUNDS.minY,
-    Math.min(BOUNDS.maxY - mapView.h, mapView.y),
-  );
+  if (mapView.w >= MAX_MAP_W - 1) {
+    mapView.x = 0;
+  } else {
+    mapView.x = Math.max(
+      BOUNDS.minX,
+      Math.min(BOUNDS.maxX - mapView.w, mapView.x),
+    );
+  }
+
+  const boundsH = BOUNDS.maxY - BOUNDS.minY;
+  if (mapView.h >= boundsH) {
+    mapView.y = BOUNDS.minY;
+  } else {
+    mapView.y = Math.max(
+      BOUNDS.minY,
+      Math.min(BOUNDS.maxY - mapView.h, mapView.y),
+    );
+  }
 }
 
 function updateViewBox() {
@@ -131,7 +180,7 @@ function openMapPopup(localName, items) {
 }
 
 function focusLocalOnMap(localName) {
-  const coords = COORDS[localName];
+  const coords = getCoordByLocalName(localName);
   const items = currentGroups.get(localName);
   const mapBox = $("mapa-pesqueiros");
   if (!coords || !items || !mapBox) return;
@@ -139,8 +188,8 @@ function focusLocalOnMap(localName) {
   mapBox.scrollIntoView({ behavior: "smooth", block: "center" });
 
   const [cx, cy] = geoToSvg(coords[0], coords[1]);
-  mapView.w = 380;
-  mapView.h = 380 * (420 / 600);
+  mapView.w = 480;
+  mapView.h = 480 * (420 / 600);
   mapView.x = cx - mapView.w / 2;
   mapView.y = cy - mapView.h / 2 + 25;
   updateViewBox();
@@ -153,19 +202,24 @@ function initMap() {
   if (!box) return;
 
   box.innerHTML = `
-    <svg id="mapa-svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-label="Mapa da Ria de Aveiro" style="cursor:grab">
-      <path class="mapa-terra" d="M 380,-300 L 1000,-300 L 1000,800 L 120,800 L 200,350 L 260,310 L 340,260 L 395,210 L 415,150 L 450,110 L 470,50 Z" />
-      <path class="mapa-terra" d="M 365,-300 L 475,-300 L 445,0 L 420,95 L 365,175 L 330,235 L 250,295 L 145,342 L 112,346 L 118,325 L 210,245 L 295,140 Z" />
-      <path class="mapa-terra" d="M 105,360 L 165,362 L 110,800 L 20,800 Z" />
+    <svg id="mapa-svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" aria-label="Mapa da Ria de Aveiro" style="cursor:grab">
+      <path class="mapa-terra" d="M 380,-400 L 1800,-400 L 1800,850 L 120,850 L 200,350 L 260,310 L 340,260 L 395,210 L 415,150 L 450,110 L 470,50 Z" />
+      <path class="mapa-terra" d="M 365,-400 L 475,-400 L 445,0 L 420,95 L 365,175 L 330,235 L 250,295 L 145,342 L 112,346 L 118,325 L 210,245 L 295,140 Z" />
+      <path class="mapa-terra" d="M 105,360 L 165,362 L 110,850 L 20,850 Z" />
       <path class="mapa-terra" d="M 355,195 L 385,190 L 380,225 L 345,235 Z" />
       <path class="mapa-terra" d="M 285,270 L 325,260 L 315,295 L 275,300 Z" />
 
       <text class="mapa-label" x="45" y="160">OCEANO ATLÂNTICO</text>
+      <text class="mapa-label" x="490" y="-155">Espinho</text>
+      <text class="mapa-label" x="470" y="-65">Cortegaça</text>
       <text class="mapa-label" x="480" y="75">Ovar</text>
       <text class="mapa-label" x="505" y="140">Estarreja</text>
       <text class="mapa-label" x="430" y="215">Murtosa</text>
       <text class="mapa-label" x="395" y="330">Aveiro</text>
       <text class="mapa-label" x="245" y="395">Ílhavo</text>
+      <text class="mapa-label" x="980" y="425">Águeda / Rio Águeda</text>
+      <text class="mapa-label" x="1120" y="305">Rio Vouga</text>
+      <text class="mapa-label" x="1340" y="95">Rio Caima</text>
 
       <g id="mapa-pins"></g>
     </svg>
@@ -180,9 +234,7 @@ function initMap() {
   const svg = $("mapa-svg");
 
   function zoomBy(factor) {
-    const minW = 450;
-    const maxW = 900;
-    const newW = Math.min(maxW, Math.max(minW, mapView.w * factor));
+    const newW = Math.min(MAX_MAP_W, Math.max(MIN_MAP_W, mapView.w * factor));
     const newH = newW * (420 / 600);
     mapView.x -= (newW - mapView.w) / 2;
     mapView.y -= (newH - mapView.h) / 2;
@@ -257,12 +309,15 @@ function updateMapMarkers(groups) {
   if (popup) popup.hidden = true;
 
   const svgNS = pinsLayer.namespaceURI;
+  const visiblePoints = [];
 
   groups.forEach((items, localName) => {
-    const coords = COORDS[localName];
+    const coords = getCoordByLocalName(localName);
     if (!coords) return;
 
     const [cx, cy] = geoToSvg(coords[0], coords[1]);
+    visiblePoints.push([cx, cy]);
+
     const circle = document.createElementNS(svgNS, "circle");
     circle.setAttribute("cx", cx);
     circle.setAttribute("cy", cy);
@@ -282,4 +337,24 @@ function updateMapMarkers(groups) {
 
     pinsLayer.appendChild(circle);
   });
+
+  if (visiblePoints.length > 0) {
+    const hasInland = visiblePoints.some(([cx]) => cx > 750);
+    const hasCoast = visiblePoints.some(([cx]) => cx <= 750);
+
+    if (hasInland && !hasCoast) {
+      const xs = visiblePoints.map((p) => p[0]);
+      const ys = visiblePoints.map((p) => p[1]);
+      const centerX = (Math.min(...xs) + Math.max(...xs)) / 2;
+      const centerY = (Math.min(...ys) + Math.max(...ys)) / 2;
+      mapView.w = 680;
+      mapView.h = 680 * (420 / 600);
+      mapView.x = centerX - mapView.w / 2;
+      mapView.y = centerY - mapView.h / 2;
+      updateViewBox();
+    } else if (!hasInland && hasCoast && mapView.x > 450) {
+      mapView = { x: 0, y: 0, w: 600, h: 420 };
+      updateViewBox();
+    }
+  }
 }

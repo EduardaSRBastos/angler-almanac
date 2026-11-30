@@ -256,4 +256,119 @@ window.SPECIES_DATA = [
       en: "Squid jig (egi) worked with slow twitches close to the bottom in eging or bottom rigs.",
     },
   },
+  {
+    id: "barbo",
+    nome: { pt: "Barbo-comum", en: "Iberian Barbel" },
+    cientifico: "Luciobarbus bocagei",
+    minCm: "20 cm",
+    habitat: {
+      pt: "Água doce / rio (correntes moderadas e fundos de cascalho)",
+      en: "Freshwater / river (moderate currents and gravel beds)",
+    },
+    epoca: "Abr–Out",
+    identificacao: {
+      pt: "Corpo alongado e fusiforme adaptado à corrente, dorso castanho-esverdeado ou dourado e ventre esbranquiçado. Boca inferior protráctil com lábios carnudos e dois pares de barbilhos bem visíveis nos cantos da boca. Escamas grandes e barbatana dorsal com um raio espinhoso serrilhado.",
+      en: "Elongated fusiform body adapted to river currents, olive-brown or golden back and whitish belly. Inferior protrusible mouth with fleshy lips and two pairs of prominent barbels at the corners. Large scales and a dorsal fin featuring a serrated spiny ray.",
+    },
+    confusao: {
+      pt: "Carpa (Cyprinus carpio): a carpa tem corpo muito mais alto e largo lateralmente e uma barbatana dorsal muito comprida (a do barbo é curta e alta).",
+      en: "Common carp (Cyprinus carpio): much deeper and broader body with a very long dorsal fin (barbel has a short, tall dorsal fin).",
+    },
+    iscaTecnica: {
+      pt: "Minhoca de terra, milho doce, asticot e queijo/massa ao fundo (feeder ou chumbadinha) ou à bóia.",
+      en: "Earthworm, sweetcorn, maggots, and cheese/paste on bottom ledger/feeder or float rigs.",
+    },
+  },
+  {
+    id: "carpa",
+    nome: { pt: "Carpa", en: "Common Carp" },
+    cientifico: "Cyprinus carpio",
+    minCm: "Sem mín. (espécie não indígena)",
+    habitat: {
+      pt: "Água doce / rio (remansos, pegos fundos, pateiras)",
+      en: "Freshwater / river (slow pools, deep runs, lagoons)",
+    },
+    epoca: "Mar–Out",
+    identificacao: {
+      pt: "Corpo robusto, alto e arqueado no dorso, coberto por grandes escamas douradas ou acastanhadas (ou pele quase lisa na variedade carpa-espelho). Possui dois pares de barbilhos curtos junto à boca inferior e uma barbatana dorsal muito longa que percorre grande parte do dorso.",
+      en: "Robust deep-bodied fish with an arched back, covered in large golden-brown scales (or mostly scaleless in the mirror carp variety). Features two pairs of short barbels near the inferior mouth and a very long dorsal fin spanning much of the back.",
+    },
+    confusao: {
+      pt: "Pimpão (Carassius gibelio): o pimpão não tem barbilhos na boca e tem corpo mais prateado/acinzentado.",
+      en: "Prussian carp (Carassius gibelio): lacks mouth barbels and has a more silvery-grey body.",
+    },
+    iscaTecnica: {
+      pt: "Milho doce, boilies, pellets, pão e minhoca ao fundo (carpfishing / feeder) com engodagem.",
+      en: "Sweetcorn, boilies, pellets, bread, and earthworms on bottom ledger/feeder rigs with groundbait.",
+    },
+  },
+  {
+    id: "achiga",
+    nome: { pt: "Achigã", en: "Largemouth Bass" },
+    cientifico: "Micropterus salmoides",
+    minCm: "Sem mín. (espécie não indígena)",
+    habitat: {
+      pt: "Água doce / rio (margens com vegetação, troncos, remansos)",
+      en: "Freshwater / river (weedy margins, submerged timber, slow pools)",
+    },
+    epoca: "Abr–Out",
+    identificacao: {
+      pt: "Predador de corpo alongado e musculado, dorso verde-azeitona escuro, flancos esverdeados com uma faixa horizontal escura irregular ao longo da linha lateral e ventre claro. Boca extremamente rasgada cuja maxila ultrapassa claramente a linha vertical do olho. Barbatana dorsal dividida por um entalhe profundo.",
+      en: "Elongated muscular predator with a dark olive-green back, greenish flanks marked by a dark irregular horizontal stripe along the lateral line, and a pale belly. Huge mouth whose upper jaw extends clearly past the rear edge of the eye. Dorsal fin deeply notched.",
+    },
+    confusao: {
+      pt: "Perca-sol (Lepomis gibbosus): a perca-sol é pequena, muito achatada lateralmente, com manchas alaranjadas e uma orelha preta no opérculo.",
+      en: "Pumpkinseed sunfish (Lepomis gibbosus): much smaller and laterally compressed, with orange mottling and a black ear flap on the gill cover.",
+    },
+    iscaTecnica: {
+      pt: "Vinil (senko/grub/shad), crankbait, spinnerbait e passeante / popper em spinning/casting junto às estruturas.",
+      en: "Soft plastics (senko/grub/shad), crankbait, spinnerbait, and topwater / popper worked near cover.",
+    },
+  },
+  {
+    id: "truta-fario",
+    nome: { pt: "Truta-fário", en: "Brown Trout" },
+    cientifico: "Salmo trutta fario",
+    minCm: "20 cm (confirmar edital local)",
+    habitat: {
+      pt: "Água doce / rio (águas frias, limpas e oxigenadas)",
+      en: "Freshwater / river (cold, clean, fast-flowing oxygenated water)",
+    },
+    epoca: "Mar–Jul",
+    identificacao: {
+      pt: "Corpo fusiforme e ágil, dorso castanho-oliva e flancos amarelados ou dourados salpicados de pintas pretas e pintas vermelhas rodeadas por um halo claro. Possui uma pequena barbatana adiposa carnuda entre a dorsal e a cauda (característica dos salmonídeos).",
+      en: "Streamlined agile body with an olive-brown back and yellowish-golden flanks speckled with black spots and red spots ringed by pale halos. Features a small fleshy adipose fin between the dorsal and tail fins (a hallmark of salmonids).",
+    },
+    confusao: {
+      pt: "Truta-arco-íris (Oncorhynchus mykiss): a arco-íris tem uma banda rosada/avermelhada ao longo dos flancos e inúmeras pintas pretas até na cauda (sem pintas vermelhas).",
+      en: "Rainbow trout (Oncorhynchus mykiss): displays a pinkish-red lateral stripe and dense black spotting extending onto the tail fin (no red spots).",
+    },
+    iscaTecnica: {
+      pt: "Colheres giratórias (n.º 1–2), pequenos minnows, mosca artificial ou isco natural onde permitido pelo regulamento do troço.",
+      en: "Inline spinners (#1–2), micro minnows, artificial flies, or natural bait where permitted by local stretch rules.",
+    },
+  },
+  {
+    id: "escalo",
+    nome: { pt: "Escalo-do-norte", en: "Northern Iberian Chub" },
+    cientifico: "Squalius carolitertii",
+    minCm: "15 cm (confirmar edital local)",
+    habitat: {
+      pt: "Água doce / rio (correntes suaves e poços limpos)",
+      en: "Freshwater / river (gentle currents and clean pools)",
+    },
+    epoca: "Mar–Out",
+    identificacao: {
+      pt: "Ciprinídeo de corpo fusiforme e ligeiramente comprimido, dorso escuro acinzentado ou esverdeado e flancos prateados brilhantes com escamas grandes debruadas a escuro. Cabeça relativamente larga, boca terminal sem barbilhos e barbatanas pélvicas e anal com tonalidade alaranjada ou avermelhada.",
+      en: "Fusiform, slightly compressed cyprinid with a dark grey-green back and bright silver flanks covered in large dark-edged scales. Relatively broad head, terminal mouth without barbels, and pelvic/anal fins tinted orange or reddish.",
+    },
+    confusao: {
+      pt: "Boga-portuguesa (Iberochondrostoma lusitanicum): a boga tem boca inferior reta (com lábio córneo para raspar algas) e corpo mais roliço.",
+      en: "Portuguese nase (Iberochondrostoma lusitanicum): has a straight inferior mouth (with a horny lower lip for scraping algae) and a rounder body.",
+    },
+    iscaTecnica: {
+      pt: "Asticot, minhoca pequena, gafanhoto/insetos, pão à superfície ou micro-colheres em águas correntes.",
+      en: "Maggots, small worms, grasshoppers/insects, floating bread, or micro spinners in flowing runs.",
+    },
+  },
 ];

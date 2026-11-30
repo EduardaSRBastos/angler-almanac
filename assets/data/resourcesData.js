@@ -37,8 +37,8 @@ EQUIP_DATA.recursos = [
         },
         url: "https://www.icnf.pt/pesca/pescaludicaedesportiva/licencas",
         desc: {
-          pt: "Regras, taxas e emissão de licenças regionais e nacionais para pesca desportiva em água doce.",
-          en: "Rules, fees, and issuance of regional and national freshwater recreational fishing licenses.",
+          pt: "Obrigatória a partir dos 16 anos para pescar em rios e albufeiras (como Vouga, Caima e Águeda); emitida online no ICNF ou via Multibanco.",
+          en: "Mandatory from age 16 for fishing in rivers and reservoirs (such as Vouga, Caima, and Águeda); issued online via ICNF or ATM.",
         },
       },
     ],
@@ -90,8 +90,19 @@ EQUIP_DATA.recursos = [
         },
         url: "https://www.icnf.pt/api/file/doc/87075de8bab93a1c",
         desc: {
-          pt: "Tabela oficial (PDF) com períodos de pesca, defesos, dimensões mínimas e espécies de devolução obrigatória/proibida.",
-          en: "Official chart (PDF) with fishing seasons, closed periods, minimum sizes, and mandatory/prohibited catch-and-release species.",
+          pt: "Tabela oficial (PDF) com épocas de pesca, defesos, tamanhos mínimos, limites diários e espécies exóticas.",
+          en: "Official chart (PDF) with fishing seasons, closed periods, minimum sizes, daily limits, and non-native species rules.",
+        },
+      },
+      {
+        nome: {
+          pt: "ICNF - Zonas de Pesca Lúdica e Concessionadas (Mapa e Editais)",
+          en: "ICNF - Recreational & Concession Fishing Zones (Map & Notices)",
+        },
+        url: "https://www.icnf.pt/pesca/pescaludicaedesportiva/zpludica",
+        desc: {
+          pt: "Consulta obrigatória antes de pescar em troços de rio: verifica se o local é águas livres, zona de pesca lúdica (ZPL) ou zona concessionada com licença diária e regras próprias.",
+          en: "Mandatory check before fishing river stretches: verify if the spot is open water, a recreational zone (ZPL), or a concession requiring a daily permit and specific rules.",
         },
       },
     ],
