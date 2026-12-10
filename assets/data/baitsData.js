@@ -7,6 +7,7 @@ EQUIP_DATA.iscos = [
     id: "casulo",
     categoria: "minhocas",
     nome: { pt: "Casulo", en: "Ragworm (Casulo)" },
+    matches: ["Casulo", "Casulos", "Ragworm"],
     tipo: { pt: "Minhoca de Mar", en: "Marine Worm" },
     condicoes: {
       pt: "Água limpa a ligeiramente mexida · Dia ou noite · Praia e Ria",
@@ -31,8 +32,8 @@ EQUIP_DATA.iscos = [
       en: "Keep refrigerated (6–10 °C) in its damp original box; never rinse in freshwater.",
     },
     avisoLegal: {
-      pt: "Apanha própria sujeita a limites diários e zonas interditas na Ria de Aveiro.",
-      en: "Self-harvesting is subject to daily limits and restricted zones in Ria de Aveiro.",
+      pt: "Apanha própria sujeita a limite diário de 0,5 kg (Portaria n.º 14/2014) e zonas interditas na Ria de Aveiro.",
+      en: "Self-harvesting is subject to a 0.5 kg daily limit (Portaria 14/2014) and restricted zones in Ria de Aveiro.",
     },
     especies: {
       pt: "Robalo, Dourada, Sargo, Solha e Linguado.",
@@ -43,6 +44,14 @@ EQUIP_DATA.iscos = [
     id: "coreano",
     categoria: "minhocas",
     nome: { pt: "Minhoca Coreana", en: "Korean Ragworm" },
+    matches: [
+      "Minhoca Coreana",
+      "Minhoca-coreana",
+      "Coreana",
+      "Coreano",
+      "Korean Ragworm",
+      "Korean worm",
+    ],
     tipo: { pt: "Minhoca de Mar", en: "Marine Worm" },
     condicoes: {
       pt: "Água limpa ou mexida · Dia · Pesca à bóia e fundos mistos",
@@ -76,6 +85,12 @@ EQUIP_DATA.iscos = [
     id: "americano-jumbo",
     categoria: "minhocas",
     nome: { pt: "Americano (Minhoca de Sangue)", en: "Bloodworm (Americano)" },
+    matches: [
+      "Americano",
+      "Minhoca de Sangue",
+      "Minhoca-de-sangue",
+      "Bloodworm",
+    ],
     tipo: { pt: "Minhoca de Sangue", en: "Bloodworm" },
     condicoes: {
       pt: "Água limpa ou turva · Dia ou noite · Praia e canais profundos",
@@ -111,15 +126,31 @@ EQUIP_DATA.iscos = [
   {
     id: "tita",
     categoria: "minhocas",
-    nome: { pt: "Tita / Bibi", en: "Peanut Worm (Tita)" },
-    tipo: { pt: "Anelídeo de Praia", en: "Beach Worm" },
+    nome: {
+      pt: "Tita / Bibi (Minhoca-da-lama)",
+      en: "Peanut Worm / Lugworm (Tita / Bibi)",
+    },
+    matches: [
+      "Tita",
+      "Bibi",
+      "Minhoca-da-lama",
+      "Minhoca da lama",
+      "Minhoca de lama",
+      "Minhocas da lama",
+      "Minhoca-do-lodo",
+      "Minhoca do lodo",
+      "Peanut Worm",
+      "Lugworm",
+      "Blow lug",
+    ],
+    tipo: { pt: "Anelídeo de Praia e Vasa", en: "Beach & Mudflat Worm" },
     condicoes: {
-      pt: "Mar batido e corrente forte · Dia ou noite · Surfcasting de longo alcance",
-      en: "Rough surf and strong current · Day or night · Long-range surfcasting",
+      pt: "Mar batido e corrente forte · Dia ou noite · Surfcasting e canais de vasa",
+      en: "Rough surf and strong current · Day or night · Surfcasting and mud channels",
     },
     quandoUsar: {
-      pt: "Lançamentos longos de surfcasting em mar batido; pele rija que aguenta muito bem a corrente e o peixe miúdo.",
-      en: "Long-range surfcasting in rough surf; tough skin withstands strong currents and small nuisance fish.",
+      pt: "Lançamentos longos de surfcasting em mar batido e fundos de areia/vasa na Ria; pele rija que aguenta muito bem a corrente e o peixe miúdo.",
+      en: "Long-range surfcasting in rough surf and sand/mud lagoon channels; tough skin withstands strong currents and small nuisance fish.",
     },
     decathlonUrl: "https://www.decathlon.pt/p/tita/X8227150/m8227150",
     decathlonLabel: {
@@ -136,17 +167,33 @@ EQUIP_DATA.iscos = [
       en: "Keep in aerated seawater or a cool box between 8 and 12 °C.",
     },
     especies: {
-      pt: "Dourada, Robalo, Sargo e Baila.",
-      en: "Gilthead bream, Sea bass, White bream, and Spotted bass.",
+      pt: "Dourada, Robalo, Sargo, Baila, Linguado e Solha.",
+      en: "Gilthead bream, Sea bass, White bream, Spotted bass, Sole, and Flounder.",
     },
   },
   {
     id: "minhoca-terra-astico",
     categoria: "minhocas",
     nome: {
-      pt: "Minhoca de Terra / Asticot",
+      pt: "Minhoca-da-terra / Asticot (Larva de Mosca)",
       en: "Earthworm / Maggots (Asticot)",
     },
+    matches: [
+      "Minhoca-da-terra",
+      "Minhoca da terra",
+      "Minhoca de terra",
+      "Minhocas da terra",
+      "Minhocas de terra",
+      "Asticot",
+      "Asticots",
+      "Larva de mosca",
+      "Larvas de mosca",
+      "Larva-de-mosca",
+      "Larvas-de-mosca",
+      "Earthworm",
+      "Maggots",
+      "Maggot",
+    ],
     tipo: { pt: "Isco Vivo de Água Doce", en: "Freshwater Live Bait" },
     condicoes: {
       pt: "Água limpa a turva · Dia · Rios, poços e remansos",
@@ -156,14 +203,15 @@ EQUIP_DATA.iscos = [
       pt: "Isco natural clássico e altamente eficaz em água doce para barbo, carpa, escalo e truta à bóia ou ao fundo.",
       en: "Classic, highly effective freshwater live bait for barbel, carp, chub, and brown trout on float or ledger.",
     },
-    decathlonUrl: "https://www.decathlon.pt/p/minhoca-da-terra/X8117351/m8117351",
+    decathlonUrl:
+      "https://www.decathlon.pt/p/minhoca-da-terra/X8117351/m8117351",
     decathlonLabel: {
       pt: "Ver Minhoca na Decathlon",
       en: "View Worm on Decathlon",
     },
     anzol: { pt: "N.º 6 a 14", en: "Size #6 to #14" },
     iscagem: {
-      pt: "Minhoca: iscar inteira ou dobrada deixando as pontas a mexer. Asticot: 2 a 4 larvas presas apenas pela pele da extremidade mais larga.",
+      pt: "Minhoca: iscar inteira ou dobrada deixando as pontas a mexer. Asticot (larva de mosca): 2 a 4 larvas presas apenas pela pele da extremidade mais larga.",
       en: "Earthworm: hook whole or looped leaving ends free to wiggle. Maggots: hook 2 to 4 lightly through the blunt end skin.",
     },
     conservacao: {
@@ -171,8 +219,8 @@ EQUIP_DATA.iscos = [
       en: "Keep refrigerated (4–8 °C) in a ventilated tub with damp soil or sawdust.",
     },
     avisoLegal: {
-      pt: "Em águas de salmonídeos (truta-fário), confirmar sempre no edital do ICNF se o isco natural é permitido ou se apenas amostras artificiais são autorizadas.",
-      en: "In salmonid waters (brown trout), always check ICNF rules to confirm whether natural bait is permitted or artificial lures only.",
+      pt: "Em águas interiores (Decreto-Lei n.º 112/2017) é estritamente proibido pescar com peixe vivo ou morto como isco. Em águas de salmonídeos (truta-fário), confirmar sempre no edital do ICNF se o isco natural é permitido ou se apenas amostras artificiais são autorizadas.",
+      en: "In inland waters (Decree-Law 112/2017), using live or dead fish as bait is strictly prohibited. In salmonid waters (brown trout), always check ICNF rules to confirm whether natural bait is permitted or artificial lures only.",
     },
     especies: {
       pt: "Barbo-comum, Carpa, Escalo-do-norte e Truta-fário.",
@@ -185,6 +233,7 @@ EQUIP_DATA.iscos = [
     id: "lingueirao",
     categoria: "moluscos-crustaceos",
     nome: { pt: "Lingueirão", en: "Razor Clam" },
+    matches: ["Lingueirão", "Lingueirao", "Razor Clam"],
     tipo: { pt: "Molusco Bivalve", en: "Bivalve Mollusc" },
     condicoes: {
       pt: "Água limpa · Dia ou noite · Praia e canais da Ria",
@@ -221,6 +270,7 @@ EQUIP_DATA.iscos = [
     id: "bomboca",
     categoria: "moluscos-crustaceos",
     nome: { pt: "Bomboca", en: "Bomboca Clam" },
+    matches: ["Bomboca", "Bomboca Clam"],
     tipo: { pt: "Bivalve Rijo de Fundo", en: "Tough Bottom Clam" },
     condicoes: {
       pt: "Presença de peixe miúdo · Dia ou noite · Fundo em praia e canais",
@@ -253,6 +303,14 @@ EQUIP_DATA.iscos = [
     id: "berbigao",
     categoria: "moluscos-crustaceos",
     nome: { pt: "Berbigão / Mexilhão", en: "Cockle / Mussel" },
+    matches: [
+      "Berbigão",
+      "Berbigao",
+      "Mexilhão",
+      "Mexilhao",
+      "Cockle",
+      "Mussel",
+    ],
     tipo: { pt: "Molusco Bivalve de Ria", en: "Lagoon Bivalve Mollusc" },
     condicoes: {
       pt: "Águas calmas a corrente moderada · Dia · Bóia e fundo ligeiro na Ria",
@@ -272,8 +330,8 @@ EQUIP_DATA.iscos = [
       en: "Keep live in a cool damp bag or freeze shelled meat in portions.",
     },
     avisoLegal: {
-      pt: "Na apanha própria, confirmar interdições sanitárias (IPMA) e tamanhos mínimos (berbigão: 2,5 cm).",
-      en: "When self-harvesting, check IPMA sanitary closures and minimum sizes (cockle: 2.5 cm).",
+      pt: "Na apanha própria, confirmar interdições sanitárias (IPMA) e tamanhos mínimos DGRM (berbigão: 2,5 cm; mexilhão: 5 cm).",
+      en: "When self-harvesting, check IPMA sanitary closures and DGRM minimum sizes (cockle: 2.5 cm; mussel: 5 cm).",
     },
     especies: {
       pt: "Sargo, Dourada e Solha.",
@@ -284,6 +342,7 @@ EQUIP_DATA.iscos = [
     id: "camarinha",
     categoria: "moluscos-crustaceos",
     nome: { pt: "Camarinha / Camarão", en: "Live Prawn / Shrimp" },
+    matches: ["Camarinha", "Camarão", "Camarao", "Live Prawn", "Shrimp"],
     tipo: { pt: "Crustáceo", en: "Crustacean" },
     condicoes: {
       pt: "Água limpa · Dia ou noite · Bóia junto a pilares, pedras e molhes",
@@ -316,6 +375,15 @@ EQUIP_DATA.iscos = [
     id: "caranguejo",
     categoria: "moluscos-crustaceos",
     nome: { pt: "Caranguejo (Verde / Pilado)", en: "Green / Swimming Crab" },
+    matches: [
+      "Caranguejo",
+      "Caranguejo-verde",
+      "Caranguejo verde",
+      "Caranguejo-pilado",
+      "Caranguejo pilado",
+      "Green Crab",
+      "Swimming Crab",
+    ],
     tipo: { pt: "Crustáceo", en: "Crustacean" },
     condicoes: {
       pt: "Corrente e fundos de pedra/areia · Dia ou noite · Canais da Ria e molhes",
@@ -339,6 +407,10 @@ EQUIP_DATA.iscos = [
       pt: "Manter vivo em local fresco com algas húmidas ou pano molhado em água salgada.",
       en: "Keep alive in a cool spot with damp seaweed or a saltwater-soaked cloth.",
     },
+    avisoLegal: {
+      pt: "Na apanha própria, respeitar os tamanhos mínimos DGRM (4 cm de largura da carapaça para caranguejo-verde/mouro; 5 cm para navalheira/pilado) e a proibição de captura de fêmeas ovadas.",
+      en: "When self-harvesting, respect DGRM minimum carapace widths (4 cm for green crab; 5 cm for velvet/swimming crab) and the ban on taking berried females.",
+    },
     especies: {
       pt: "Dourada, Robalo e Sargo.",
       en: "Gilthead bream, Sea bass, and White bream.",
@@ -350,6 +422,14 @@ EQUIP_DATA.iscos = [
     id: "choco-lula",
     categoria: "cefalopodes",
     nome: { pt: "Choco / Lula (Tiras)", en: "Cuttlefish / Squid (Strips)" },
+    matches: [
+      "Tira de lula",
+      "Tiras de lula",
+      "Lula",
+      "Choco",
+      "Cuttlefish",
+      "Squid",
+    ],
     tipo: { pt: "Cefalópode de Fundo", en: "Bottom Cephalopod" },
     condicoes: {
       pt: "Água turva ou noite · Mar batido ou corrente · Praia e canais profundos",
@@ -384,6 +464,7 @@ EQUIP_DATA.iscos = [
     id: "sardinha",
     categoria: "peixe",
     nome: { pt: "Sardinha", en: "Sardine" },
+    matches: ["Sardinha", "Sardine"],
     tipo: { pt: "Peixe Oleoso", en: "Oily Baitfish" },
     condicoes: {
       pt: "Água turva ou noite · Corrente moderada · Praia, molhes e canais",
@@ -408,8 +489,8 @@ EQUIP_DATA.iscos = [
       en: "Lightly salt with coarse salt to firm up the flesh or keep frozen.",
     },
     avisoLegal: {
-      pt: "Em caso de captura própria de peixe-isco, respeitar o tamanho mínimo legal da sardinha (11 cm).",
-      en: "If self-catching baitfish, observe the minimum legal size for sardine (11 cm).",
+      pt: "Em caso de captura própria de peixe-isco, respeitar o tamanho mínimo legal da sardinha (11 cm) e eventuais limites diários fixados por despacho da DGRM.",
+      en: "If self-catching baitfish, observe the minimum legal size for sardine (11 cm) and any daily bag limits set by DGRM decrees.",
     },
     especies: {
       pt: "Robalo, Safio, Sargo e Baila.",
@@ -419,12 +500,68 @@ EQUIP_DATA.iscos = [
 
   // 5. ENGODOS E ATRATIVOS
   {
+    id: "pao-massa",
+    categoria: "engodos-atrativos",
+    nome: {
+      pt: "Pão / Massa de Pesca",
+      en: "Bread / Fishing Paste",
+    },
+    matches: [
+      "Pão",
+      "Pao",
+      "Miolo de pão",
+      "Miolo de pao",
+      "Côdea de pão",
+      "Codea de pao",
+      "Massa",
+      "Massa de pesca",
+      "Massa de queijo",
+      "Massa de sardinha",
+      "Bread",
+      "Bread flake",
+      "Bread crust",
+      "Paste",
+      "Dough",
+    ],
+    tipo: {
+      pt: "Isco Vegetal / Massa (Mar e Rio)",
+      en: "Bread & Paste Bait (Salt & Freshwater)",
+    },
+    condicoes: {
+      pt: "Água calma a corrente fraca · Dia · Portos, cais, canais e remansos de rio",
+      en: "Calm water to weak current · Day · Harbors, piers, channels, and river backwaters",
+    },
+    quandoUsar: {
+      pt: "Isco clássico, barato e mortal à bóia para tainha, sargo, boga, carpa e escalo em portos, canais da Ria e poços de rio.",
+      en: "Classic, inexpensive, and deadly float bait for mullet, white bream, bogue, carp, and chub in harbors, lagoon channels, and river pools.",
+    },
+    decathlonUrl: "https://www.decathlon.pt/search?Ntt=massa+pesca",
+    decathlonLabel: {
+      pt: "Ver Massas de Pesca na Decathlon",
+      en: "View Fishing Pastes on Decathlon",
+    },
+    anzol: { pt: "N.º 6 a 12", en: "Size #6 to #12" },
+    iscagem: {
+      pt: "Pão: apertar o miolo de pão fresco/francês à volta da haste do anzol deixando a ponta fofa e a ponta metálica livre (ou usar côdea flutuante à superfície). Massa: amassar farinha/pão com água e queijo ou óleo de sardinha até ficar elástica.",
+      en: "Bread: pinch fresh white bread tightly around the hook shank leaving the flake fluffy and hook point clear (or use floating crust on top). Paste: knead flour/bread with water and cheese or sardine oil until pliable.",
+    },
+    conservacao: {
+      pt: "Guardar o pão em saco plástico fechado para não secar; a massa preparada aguenta 2–3 dias no frigorífico.",
+      en: "Keep bread in a sealed plastic bag so it stays soft; prepared paste keeps 2–3 days in the fridge.",
+    },
+    especies: {
+      pt: "Tainha, Sargo, Boga, Carpa, Barbo-comum e Escalo-do-norte.",
+      en: "Mullet, White bream, Bogue, Common carp, Iberian barbel, and Northern Iberian chub.",
+    },
+  },
+  {
     id: "engodo-mar-gooster",
     categoria: "engodos-atrativos",
     nome: {
       pt: "Engodo Gooster Pesca no Mar",
       en: "Gooster Saltwater Groundbait",
     },
+    matches: ["Engodo", "Gooster", "Groundbait"],
     tipo: { pt: "Engodo de Zona (Bóia)", en: "Float Groundbait" },
     condicoes: {
       pt: "Água calma a corrente fraca · Dia · Pesca à bóia em molhes, cais e rochas",
@@ -464,6 +601,7 @@ EQUIP_DATA.iscos = [
       pt: "Pellets Gooster Peixe Lobo e Dourada",
       en: "Gooster Sea Bass & Bream Pellets",
     },
+    matches: ["Pellets", "Pellet"],
     tipo: { pt: "Pellets / Pasta de Mar", en: "Saltwater Pellets / Paste" },
     condicoes: {
       pt: "Água calma · Dia · Pesca à bóia ou fundo ligeiro em portos e molhes",
@@ -503,6 +641,13 @@ EQUIP_DATA.iscos = [
       pt: "Atrativo Líquido / Óleo de Sardinha",
       en: "Liquid Attractant / Sardine Oil",
     },
+    matches: [
+      "Atrativo Líquido",
+      "Atrativo",
+      "Óleo de Sardinha",
+      "Liquid Attractant",
+      "Sardine Oil",
+    ],
     tipo: { pt: "Potenciador de Odor", en: "Scent Booster" },
     condicoes: {
       pt: "Água fria ou turva · Dia ou noite · Reforço para fundo, bóia e vinis",
@@ -542,6 +687,7 @@ EQUIP_DATA.iscos = [
       pt: "Milho Doce / Boilies / Pellets de Rio",
       en: "Sweetcorn / Boilies / River Pellets",
     },
+    matches: ["Milho Doce", "Milho", "Boilies", "Boilie", "Sweetcorn"],
     tipo: {
       pt: "Isco Vegetal e Engodo de Fundo (Água Doce)",
       en: "Freshwater Particle & Boilie Bait",

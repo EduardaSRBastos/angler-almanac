@@ -11,7 +11,9 @@ EQUIP_DATA.nos = [
       pt: "Anzóis, destorcedores e snaps",
       en: "Hooks, swivels & snaps",
     },
-    tutorialUrl: EQUIP_LINKS.tutoriais.noPalomar,
+    tutorialUrl:
+      window.EQUIP_LINKS?.tutoriais?.noPalomar ||
+      "https://www.animatedknots.com/palomar-knot",
     videoUrl:
       "https://www.youtube.com/results?search_query=como+fazer+no+palomar+pesca",
     desc: {
@@ -116,7 +118,9 @@ EQUIP_DATA.nos = [
       pt: "União fácil de duas linhas",
       en: "Easy line-to-line connection",
     },
-    tutorialUrl: EQUIP_LINKS.tutoriais.noUniDuplo,
+    tutorialUrl:
+      window.EQUIP_LINKS?.tutoriais?.noUniDuplo ||
+      "https://www.animatedknots.com/double-uni-knot",
     videoUrl:
       "https://www.youtube.com/results?search_query=como+fazer+no+uni+duplo+pesca",
     desc: {
@@ -144,7 +148,9 @@ EQUIP_DATA.nos = [
       en: "Thin braid ↔ thicker leader",
     },
     tutorialUrl: "https://www.animatedknots.com/albright-knot",
-    videoUrl: EQUIP_LINKS.tutoriais.noAlbright,
+    videoUrl:
+      window.EQUIP_LINKS?.tutoriais?.noAlbright ||
+      "https://www.youtube.com/results?search_query=como+fazer+no+albright+pesca",
     desc: {
       pt: "Nó cónico de perfil alongado em que a linha mais fina envolve uma dobra da linha mais grossa, evitando dobras bruscas e reduzindo o atrito.",
       en: "Slim, tapered splice where the thinner line wraps over a doubled loop of the thicker line, avoiding sharp bends and reducing guide friction.",
@@ -192,7 +198,9 @@ EQUIP_DATA.nos = [
       en: "Stopper Knot (Float Fishing)",
     },
     tag: { pt: "Pesca à bóia de correr", en: "Sliding float fishing" },
-    tutorialUrl: EQUIP_LINKS.tutoriais.noDeCorrer,
+    tutorialUrl:
+      window.EQUIP_LINKS?.tutoriais?.noDeCorrer ||
+      "https://www.animatedknots.com/uni-knot",
     videoUrl:
       "https://www.youtube.com/results?search_query=como+fazer+no+de+correr+pesca+boia",
     desc: {

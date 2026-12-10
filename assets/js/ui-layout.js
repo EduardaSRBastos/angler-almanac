@@ -156,6 +156,40 @@ document.querySelectorAll(".tab").forEach((btn) => {
   });
 });
 
+function ensureDistritoButtons() {
+  const container = document.querySelector("#panel-pesqueiros .distritos");
+  if (!container) return;
+
+  const districtKeys =
+    typeof PLACES_DATA !== "undefined" && PLACES_DATA
+      ? Object.keys(PLACES_DATA)
+      : ["aveiro", "coimbra"];
+
+  const labels = {
+    aveiro: "Aveiro",
+    coimbra: "Coimbra",
+  };
+
+  districtKeys.forEach((key) => {
+    const normKey = String(key || "").toLowerCase();
+    if (!normKey) return;
+    let btn = container.querySelector(
+      `.distrito-btn:not(.equip-subtab-btn)[data-distrito="${normKey}"]`,
+    );
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "distrito-btn";
+      btn.dataset.distrito = normKey;
+      btn.textContent =
+        labels[normKey] || normKey.charAt(0).toUpperCase() + normKey.slice(1);
+      container.appendChild(btn);
+    }
+  });
+}
+
+ensureDistritoButtons();
+
 document
   .querySelectorAll(".distrito-btn:not(.equip-subtab-btn)")
   .forEach((btn) => {
