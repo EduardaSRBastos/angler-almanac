@@ -104,7 +104,6 @@ const MAP_FALLBACK_TRANSLATIONS = {
   bailas: "Spotted Seabass",
   baila: "Spotted Seabass",
   tainha: "Mullet",
-  enguia: "Eel",
   congrio: "Conger Eel",
   safio: "Conger Eel",
   lula: "Squid",

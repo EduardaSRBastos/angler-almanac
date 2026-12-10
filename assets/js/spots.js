@@ -896,7 +896,6 @@ window.jumpToSpecies = function (speciesName) {
         } else {
           currentDistrito = nextDistrict;
           try {
-            localStorage.setItem("almanac-distrito", nextDistrict);
             sessionStorage.setItem("almanac-distrito", nextDistrict);
           } catch (e) {}
 

@@ -134,10 +134,6 @@ function linkifySpeciesNames(text, lang) {
       patterns: ["tainhas", "tainha", "fataça", "fataças", "mullet"],
     },
     {
-      query: "Enguia",
-      patterns: ["enguias", "enguia", "eel"],
-    },
-    {
       query: "Choco",
       patterns: ["chocos", "choco", "cuttlefish"],
     },
