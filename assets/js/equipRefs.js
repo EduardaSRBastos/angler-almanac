@@ -1,6 +1,205 @@
 let tooltipHideTimer = null;
 let tooltipLockedTrigger = null;
 
+const EQUIP_EXTRA_MATCHES = {
+  // Iscos (IDs de baitsData.js)
+  caranguejo: [
+    "crab",
+    "crabs",
+    "green crab",
+    "swimming crab",
+    "peeler crab",
+    "caranguejo-verde",
+    "caranguejo verde",
+    "caranguejo-pilado",
+    "caranguejo pilado",
+  ],
+  casulo: ["ragworm", "ragworms", "casulo", "casulos"],
+  camarinha: [
+    "shrimp",
+    "shrimps",
+    "prawn",
+    "prawns",
+    "small shrimp",
+    "live prawn",
+    "camarão",
+    "camarao",
+    "camarinha",
+  ],
+  berbigao: [
+    "cockle",
+    "cockles",
+    "mussel",
+    "mussels",
+    "clam",
+    "clams",
+    "berbigão",
+    "berbigao",
+    "mexilhão",
+    "mexilhao",
+    "amêijoa",
+    "ameijoa",
+  ],
+  "choco-lula": [
+    "squid",
+    "squids",
+    "cuttlefish",
+    "squid strip",
+    "squid strips",
+    "lula",
+    "choco",
+    "tira de lula",
+    "tiras de lula",
+  ],
+  sardinha: [
+    "sardine",
+    "sardines",
+    "mackerel",
+    "mackerels",
+    "sardinha",
+    "cavala",
+  ],
+  tita: [
+    "lugworm",
+    "lugworms",
+    "blow lug",
+    "peanut worm",
+    "tita",
+    "bibi",
+    "minhoca-da-lama",
+    "minhoca da lama",
+    "minhoca de lama",
+    "minhocas da lama",
+    "minhoca-do-lodo",
+    "minhoca do lodo",
+  ],
+  "minhoca-terra-astico": [
+    "earthworm",
+    "earthworms",
+    "nightcrawler",
+    "maggot",
+    "maggots",
+    "asticot",
+    "minhoca-da-terra",
+    "minhoca da terra",
+    "minhoca de terra",
+    "minhocas da terra",
+    "minhocas de terra",
+    "larva de mosca",
+    "larvas de mosca",
+  ],
+  "pao-massa": [
+    "bread",
+    "bread flake",
+    "bread crust",
+    "paste",
+    "dough",
+    "fishing paste",
+    "pão",
+    "pao",
+    "miolo de pão",
+    "côdea de pão",
+    "massa",
+    "massa de pesca",
+  ],
+  "milho-boilies-rio": [
+    "sweetcorn",
+    "corn",
+    "boilie",
+    "boilies",
+    "milho",
+    "milho doce",
+  ],
+  lingueirao: ["razor clam", "razor clams", "lingueirão", "lingueirao"],
+  "americano-jumbo": [
+    "bloodworm",
+    "bloodworms",
+    "americano",
+    "minhoca de sangue",
+    "minhoca-de-sangue",
+  ],
+  coreano: [
+    "korean ragworm",
+    "korean worm",
+    "coreana",
+    "coreano",
+    "minhoca coreana",
+    "minhoca-coreana",
+  ],
+  bomboca: ["bomboca", "bomboca clam"],
+
+  // Amostras (IDs reais de luresData.js)
+  minnow: [
+    "minnow",
+    "minnows",
+    "small minnow",
+    "pequeno minnow",
+    "jerkbait",
+    "jerkbaits",
+  ],
+  vinil: [
+    "soft plastic",
+    "soft plastics",
+    "heavy soft plastic",
+    "micro soft plastic",
+    "soft lure",
+    "soft lures",
+    "shad",
+    "shads",
+    "grub",
+    "grubs",
+    "senko",
+    "vinil",
+    "vinis",
+    "vinil pesado",
+    "micro-vinil",
+  ],
+  passeante: [
+    "topwater",
+    "topwaters",
+    "popper",
+    "poppers",
+    "stickbait",
+    "walking bait",
+    "passeante",
+    "passeantes",
+  ],
+  crankbait: ["crankbait", "crankbaits", "spinnerbait", "spinnerbaits"],
+  sabiki: ["sabiki", "metralha"],
+  colher: [
+    "colher",
+    "colheres",
+    "colher rotativa",
+    "pequena colher",
+    "spoon",
+    "spoons",
+    "small spoon",
+    "spinner",
+    "spinners",
+    "casting jig",
+    "casting jigs",
+    "metal jig",
+    "metal jigs",
+    "micro jig",
+    "micro jigs",
+    "jig",
+    "jigs",
+  ],
+  toneira: [
+    "squid jig",
+    "squid jigs",
+    "squid-jig",
+    "squid-jigs",
+    "egi",
+    "eging",
+    "toneira",
+    "toneiras",
+    "palhaço",
+    "palhaços",
+    "palhaço (toneira)",
+  ],
+};
+
 function escapeRegExp(str) {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -21,6 +220,29 @@ function normalizeRefText(str) {
     .toLowerCase()
     .replace(/s$/, "")
     .trim();
+}
+
+function getItemMatchTerms(item, extraLangs = []) {
+  const terms = new Set();
+  if (Array.isArray(item.matches)) {
+    item.matches.forEach((m) => m && terms.add(m.trim()));
+  }
+  if (item.id && Array.isArray(EQUIP_EXTRA_MATCHES[item.id])) {
+    EQUIP_EXTRA_MATCHES[item.id].forEach((m) => m && terms.add(m.trim()));
+  }
+  const nameObj = item.name || item.nome || {};
+  [...extraLangs, nameObj.pt, nameObj.en, item.nomeAlt].forEach((n) => {
+    if (!n) return;
+    const clean = stripHtmlTags(n)
+      .replace(/\s*\([^)]*\)/g, "")
+      .trim();
+    if (clean.length >= 3) terms.add(clean);
+    clean.split(/\s*\/\s*/).forEach((p) => {
+      const trimmed = p.trim();
+      if (trimmed.length >= 3) terms.add(trimmed);
+    });
+  });
+  return Array.from(terms).sort((a, b) => b.length - a.length);
 }
 
 function getAllKnownSpeciesTerms() {
@@ -98,7 +320,7 @@ function formatSpeciesWithLinks(text) {
       if (part.startsWith("<")) return part;
       const placeholders = [];
       const pattern = new RegExp(
-        `(?<![\\wÀ-ÿ])(${speciesTerms.map(escapeRegExp).join("|")})(?:s)?(?![\\wÀ-ÿ])`,
+        `(?<![\\wÀ-ÿ])(${speciesTerms.map(escapeRegExp).join("|")})(?:es|s)?(?![\\wÀ-ÿ])`,
         "gi",
       );
       const replaced = part.replace(pattern, (match) => {
@@ -121,24 +343,15 @@ function buildEquipRefEntries(lang) {
     lang || (typeof currentLang !== "undefined" ? currentLang : "pt");
   const entries = [];
   const addTerms = (subtab, item) => {
-    const rawTerms = new Set();
-    if (Array.isArray(item.matches)) {
-      item.matches.forEach((m) => m && rawTerms.add(m.trim()));
-    }
     const nameObj = item.name || item.nome || {};
-    [nameObj[activeLang], nameObj.pt, nameObj.en, item.nomeAlt].forEach((n) => {
-      if (!n) return;
-      const clean = stripHtmlTags(n)
-        .replace(/\s*\([^)]*\)/g, "")
-        .trim();
-      if (clean) {
-        rawTerms.add(clean);
-        clean.split(/\s*\/\s*/).forEach((part) => {
-          const p = part.trim();
-          if (p.length >= 4) rawTerms.add(p);
-        });
-      }
-      if (subtab === "nos") {
+    const rawTerms = new Set(getItemMatchTerms(item, [nameObj[activeLang]]));
+
+    if (subtab === "nos") {
+      [nameObj[activeLang], nameObj.pt, nameObj.en].forEach((n) => {
+        if (!n) return;
+        const clean = stripHtmlTags(n)
+          .replace(/\s*\([^)]*\)/g, "")
+          .trim();
         const withoutPrefix = clean
           .replace(/^Nó\s+(de\s+|do\s+|da\s+)?/i, "")
           .replace(/\s+Knot$/i, "")
@@ -150,8 +363,8 @@ function buildEquipRefEntries(lang) {
         ) {
           rawTerms.add(withoutPrefix);
         }
-      }
-    });
+      });
+    }
 
     rawTerms.forEach((term) => {
       if (term.length >= 3) {
@@ -173,88 +386,62 @@ function buildEquipRefEntries(lang) {
 
 function formatAmostraWithLinks(text) {
   if (!text || text === "—") return text;
-  let result = String(text);
+  const lang = typeof currentLang !== "undefined" ? currentLang : "pt";
+  const combinedPairs = [];
 
   if (typeof EQUIP_DATA !== "undefined" && Array.isArray(EQUIP_DATA.amostras)) {
     EQUIP_DATA.amostras.forEach((item) => {
-      const terms = new Set();
-      if (Array.isArray(item.matches)) {
-        item.matches.forEach((m) => m && terms.add(m.trim()));
-      }
-      const nameObj = item.name || item.nome || {};
-      [nameObj.pt, nameObj.en].forEach((n) => {
-        if (!n) return;
-        const clean = stripHtmlTags(n)
-          .replace(/\s*\([^)]*\)/g, "")
-          .trim();
-        if (clean.length >= 4) terms.add(clean);
-        clean.split(/\s*\/\s*/).forEach((p) => {
-          if (p.trim().length >= 4) terms.add(p.trim());
-        });
+      getItemMatchTerms(item).forEach((term) => {
+        combinedPairs.push({ subtab: "amostras", id: item.id, term });
       });
-      if (!terms.size) return;
-      const sorted = Array.from(terms).sort((a, b) => b.length - a.length);
-      const pattern = new RegExp(
-        `(?<![\\wÀ-ÿ])(${sorted.map(escapeRegExp).join("|")})(?:s)?(?![\\wÀ-ÿ])`,
-        "gi",
-      );
-      const parts = result.split(/(<[^>]+>)/g);
-      result = parts
-        .map((part) => {
-          if (part.startsWith("<")) return part;
-          return part.replace(pattern, (match) => {
-            const dualAttr = isAlsoFishSpecies(match)
-              ? ` data-dual-species="${match}"`
-              : "";
-            return `<button type="button" class="amostra-ref" data-equip-subtab="amostras" data-amostra-id="${item.id}"${dualAttr}>${match}</button>`;
-          });
-        })
-        .join("");
     });
   }
 
   if (typeof EQUIP_DATA !== "undefined" && Array.isArray(EQUIP_DATA.iscos)) {
-    const lang = typeof currentLang !== "undefined" ? currentLang : "pt";
-    const parts = result.split(/(<[^>]+>)/g);
-    result = parts
-      .map((part) => {
-        if (part.startsWith("<")) return part;
-        let seg = part;
-        EQUIP_DATA.iscos.forEach((item) => {
-          const terms = new Set();
-          if (Array.isArray(item.matches)) {
-            item.matches.forEach((m) => m && terms.add(m.trim()));
-          }
-          const nameObj = item.nome || item.name || {};
-          [nameObj[lang], nameObj.pt, nameObj.en, item.nomeAlt].forEach((n) => {
-            if (!n) return;
-            const clean = stripHtmlTags(n)
-              .replace(/\s*\([^)]*\)/g, "")
-              .trim();
-            if (clean.length >= 4) terms.add(clean);
-            clean.split(/\s*\/\s*/).forEach((p) => {
-              if (p.trim().length >= 4) terms.add(p.trim());
-            });
-          });
-          if (!terms.size) return;
-          const sorted = Array.from(terms).sort((a, b) => b.length - a.length);
-          const pattern = new RegExp(
-            `(?<![\\wÀ-ÿ])(${sorted.map(escapeRegExp).join("|")})(?:s)?(?![\\wÀ-ÿ])`,
-            "gi",
-          );
-          seg = seg.replace(pattern, (match) => {
-            const dualAttr = isAlsoFishSpecies(match)
-              ? ` data-dual-species="${match}"`
-              : "";
-            return `<button type="button" class="amostra-ref" data-equip-subtab="iscos" data-amostra-id="${item.id}"${dualAttr}>${match}</button>`;
-          });
-        });
-        return seg;
-      })
-      .join("");
+    EQUIP_DATA.iscos.forEach((item) => {
+      const nameObj = item.nome || item.name || {};
+      getItemMatchTerms(item, [nameObj[lang]]).forEach((term) => {
+        combinedPairs.push({ subtab: "iscos", id: item.id, term });
+      });
+    });
   }
 
-  return result;
+  if (!combinedPairs.length) return String(text);
+
+  // Ordenar por tamanho decrescente entre AMBOS (amostras + iscos) para que
+  // "squid jig" ganhe sempre a "squid" e "jig" isolados
+  combinedPairs.sort((a, b) => b.term.length - a.term.length);
+
+  const parts = String(text).split(/(<[^>]+>)/g);
+  return parts
+    .map((part) => {
+      if (part.startsWith("<")) return part;
+      let seg = part;
+      const placeholders = [];
+
+      combinedPairs.forEach(({ subtab, id, term }) => {
+        const pattern = new RegExp(
+          `(?<![\\wÀ-ÿ])(${escapeRegExp(term)})(?:es|s)?(?![\\wÀ-ÿ])`,
+          "gi",
+        );
+        seg = seg.replace(pattern, (match) => {
+          const idx = placeholders.length;
+          const dualAttr = isAlsoFishSpecies(match)
+            ? ` data-dual-species="${match}"`
+            : "";
+          placeholders.push(
+            `<button type="button" class="amostra-ref" data-equip-subtab="${subtab}" data-amostra-id="${id}"${dualAttr}>${match}</button>`,
+          );
+          return `@@EQUIPCOMBINED_${idx}@@`;
+        });
+      });
+
+      return seg.replace(
+        /@@EQUIPCOMBINED_(\d+)@@/g,
+        (_, idx) => placeholders[Number(idx)],
+      );
+    })
+    .join("");
 }
 
 function formatMontagemWithLinks(text, lang) {
@@ -287,7 +474,7 @@ function formatMontagemWithLinks(text, lang) {
             : "";
 
         const pattern = new RegExp(
-          `${prefixGuard}(?<![\\wÀ-ÿ])(${escapeRegExp(term)})(?:s)?(?![\\wÀ-ÿ])`,
+          `${prefixGuard}(?<![\\wÀ-ÿ])(${escapeRegExp(term)})(?:es|s)?(?![\\wÀ-ÿ])`,
           "gi",
         );
 
@@ -370,6 +557,7 @@ function showAmostraTooltip(
   const summaryText =
     (item.short && (item.short[lang] || item.short.pt)) ||
     (item.desc && (item.desc[lang] || item.desc.pt)) ||
+    (item.quandoUsar && (item.quandoUsar[lang] || item.quandoUsar.pt)) ||
     "";
 
   const dualSpecies =

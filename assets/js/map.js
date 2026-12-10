@@ -64,6 +64,143 @@ const COORDS = {
   "Albufeira da Aguieira (Penacova / Mortágua)": [40.3415, -8.1965],
 };
 
+function getMapLang() {
+  return typeof currentLang !== "undefined" && currentLang === "en"
+    ? "en"
+    : "pt";
+}
+
+function normalizeMapLookup(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+const MAP_FALLBACK_TRANSLATIONS = {
+  // Tipos de água
+  "mar / barra": "Sea / Inlet",
+  "mar / molhe": "Sea / Jetty",
+  "mar / praia": "Sea / Beach",
+  "mar / rocha": "Sea / Rock",
+  "ria / canal": "Lagoon / Channel",
+  "ria / cais": "Lagoon / Pier",
+  "rio / doce": "River / Freshwater",
+  "albufeira / doce": "Reservoir / Freshwater",
+  "lagoa / doce": "Lagoon / Freshwater",
+
+  // Espécies
+  robalo: "European Seabass",
+  "sargo-legitimo": "White Seabream",
+  "sargo-veado": "Zebra Seabream",
+  dourada: "Gilthead Seabream",
+  cavala: "Atlantic Mackerel",
+  carapau: "Horse Mackerel",
+  faneca: "Pouting",
+  linguado: "Sole",
+  solha: "Flounder",
+  corvina: "Meagre",
+  bailas: "Spotted Seabass",
+  baila: "Spotted Seabass",
+  tainha: "Mullet",
+  enguia: "Eel",
+  congrio: "Conger Eel",
+  safio: "Conger Eel",
+  lula: "Squid",
+  choco: "Cuttlefish",
+  polvo: "Octopus",
+  truta: "Trout",
+  "truta-fario": "Brown Trout",
+  "truta-arco-iris": "Rainbow Trout",
+  achiga: "Largemouth Bass",
+  barbo: "Barbel",
+  carpa: "Common Carp",
+  boga: "Iberian Nase",
+  escalo: "Chub",
+  lucio: "Northern Pike",
+  "lucio-perca": "Zander",
+
+  // Meses (para épocas como Out-Dez e Mar-Abr, Mai-Nov, etc.)
+  jan: "Jan",
+  fev: "Feb",
+  mar: "Mar",
+  abr: "Apr",
+  mai: "May",
+  jun: "Jun",
+  jul: "Jul",
+  ago: "Aug",
+  set: "Sep",
+  out: "Oct",
+  nov: "Nov",
+  dez: "Dec",
+  "todo o ano": "Year-round",
+};
+
+function translateMonthsInText(str) {
+  return String(str).replace(
+    /\b(Jan|Fev|Mar|Abr|Mai|Jun|Jul|Ago|Set|Out|Nov|Dez)\b/gi,
+    (m) => {
+      const hit = MAP_FALLBACK_TRANSLATIONS[m.toLowerCase()];
+      return hit || m;
+    },
+  );
+}
+
+function mapTranslateValue(val, fieldHint = "") {
+  const lang = getMapLang();
+  if (!val) return "";
+  if (typeof val === "object") {
+    return val[lang] || val.pt || "";
+  }
+  const raw = String(val).trim();
+  if (lang !== "en") return raw;
+
+  // 1. Tenta o tradutor global do projeto se existir
+  if (typeof translateSpotField === "function") {
+    const res = translateSpotField(raw, "en");
+    if (res && res !== raw) return res;
+  }
+  if (typeof translateField === "function") {
+    const res = translateField(raw, "en");
+    if (res && res !== raw) return res;
+  }
+  if (
+    typeof DATA_TRANSLATIONS !== "undefined" &&
+    DATA_TRANSLATIONS &&
+    DATA_TRANSLATIONS[raw]
+  ) {
+    return DATA_TRANSLATIONS[raw];
+  }
+
+  // 2. Procura o nome da espécie em SPECIES_DATA (nome.pt -> nome.en)
+  if (
+    fieldHint === "peixe" &&
+    typeof SPECIES_DATA !== "undefined" &&
+    Array.isArray(SPECIES_DATA)
+  ) {
+    const normRaw = normalizeMapLookup(raw);
+    const sp = SPECIES_DATA.find(
+      (s) => s.nome && normalizeMapLookup(s.nome.pt) === normRaw,
+    );
+    if (sp && sp.nome && sp.nome.en) {
+      return sp.nome.en;
+    }
+  }
+
+  // 3. Fallback direto para tipos de água, espécies comuns e épocas
+  const norm = normalizeMapLookup(raw);
+  if (MAP_FALLBACK_TRANSLATIONS[norm]) {
+    return MAP_FALLBACK_TRANSLATIONS[norm];
+  }
+
+  if (fieldHint === "epoca") {
+    return translateMonthsInText(raw).replace(/\be\b/gi, "and");
+  }
+
+  return raw;
+}
+
 function normalizeLocalKey(str) {
   return String(str || "")
     .normalize("NFD")
@@ -137,6 +274,8 @@ const MAP_CONFIGS = {
 };
 
 let renderedMapDistrito = null;
+let renderedMapLang = null;
+let activePopupLocal = null;
 let mapView = { x: 0, y: 0, w: 600, h: 420 };
 
 function getCurrentMapConfig() {
@@ -206,21 +345,36 @@ function setSelectedPin(localName) {
 function openMapPopup(localName, items) {
   const popup = $("mapa-popup");
   if (!popup || !items) return;
-  const t = I18N[currentLang];
+  const lang = getMapLang();
+  const t = I18N[lang];
+  activePopupLocal = localName;
+
   const peixes = items
-    .map((i) => `<strong>${i.peixe}</strong> (${i.epoca})`)
+    .map(
+      (i) =>
+        `<strong>${mapTranslateValue(i.peixe, "peixe")}</strong> (${mapTranslateValue(i.epoca, "epoca")})`,
+    )
     .join(" · ");
-  const tipos = [...new Set(items.map((i) => i.tipo))].join(" · ");
+  const tipos = [
+    ...new Set(items.map((i) => mapTranslateValue(i.tipo, "tipo"))),
+  ].join(" · ");
+
+  const cleanLocalName =
+    typeof parseLocalTitleAndNotice === "function"
+      ? parseLocalTitleAndNotice(localName).cleanName
+      : localName;
+
+  const closeAria = lang === "en" ? "Close" : "Fechar";
 
   setSelectedPin(localName);
 
   popup.innerHTML = `
     <div class="mapa-popup-header">
       <div>
-        <strong>${localName}</strong><br>
+        <strong>${cleanLocalName}</strong><br>
         <span style="color:var(--channel);font-size:0.8rem">${tipos}</span>
       </div>
-      <button type="button" class="mapa-popup-close" aria-label="Fechar">✕</button>
+      <button type="button" class="mapa-popup-close" aria-label="${closeAria}">✕</button>
     </div>
     <div>${peixes}</div>
     <button type="button" class="mapa-popup-btn">${t.verDetalhes}</button>
@@ -229,11 +383,13 @@ function openMapPopup(localName, items) {
 
   popup.querySelector(".mapa-popup-close").addEventListener("click", () => {
     popup.hidden = true;
+    activePopupLocal = null;
     setSelectedPin(null);
   });
 
   popup.querySelector(".mapa-popup-btn").addEventListener("click", () => {
     popup.hidden = true;
+    activePopupLocal = null;
     const targetEl = $(slugify(localName));
     if (targetEl) {
       const headerH = document.querySelector(".topo")?.offsetHeight || 0;
@@ -281,7 +437,17 @@ function focusLocalOnMap(localName) {
   openMapPopup(localName, items);
 }
 
-function getAveiroSvgInnerHtml() {
+function getAveiroSvgInnerHtml(lang = "pt") {
+  const isEn = lang === "en";
+  const oceanLabel = isEn ? "ATLANTIC OCEAN" : "OCEANO ATLÂNTICO";
+  const baixoVougaLabel = isEn
+    ? "Lower Vouga / Pateira"
+    : "Baixo Vouga / Pateira";
+  const medioVougaLabel = isEn
+    ? "Middle Vouga / Ribeiradio"
+    : "Médio Vouga / Ribeiradio";
+  const caimaLabel = isEn ? "Caima Valley" : "Vale do Caima";
+
   return `
     <!-- Continente Aveiro -->
     <path class="mapa-terra" d="M 380,-400 L 2200,-400 L 2200,720 L 40,720 L 145,285 L 225,265 L 280,235 L 355,195 L 405,155 L 425,110 L 455,80 L 475,35 Z" />
@@ -318,7 +484,7 @@ function getAveiroSvgInnerHtml() {
     </g>
 
     <!-- Referências geográficas fixas (sempre visíveis para orientação geral) -->
-    <text class="mapa-label mapa-label-ref" x="30" y="145">OCEANO ATLÂNTICO</text>
+    <text class="mapa-label mapa-label-ref" x="30" y="145">${oceanLabel}</text>
     <text class="mapa-label mapa-label-ref" x="405" y="242">Aveiro</text>
     <text class="mapa-label mapa-label-ref" x="1120" y="295">Águeda</text>
     <text class="mapa-label mapa-label-ref" x="1055" y="95">Albergaria-a-Velha</text>
@@ -330,15 +496,27 @@ function getAveiroSvgInnerHtml() {
     <text class="mapa-label mapa-label-zone" data-px="490" data-py="130" data-radius="95" x="485" y="125">Estarreja / Murtosa</text>
     <text class="mapa-label mapa-label-zone" data-px="230" data-py="190" data-radius="95" x="255" y="178">Torreira / São Jacinto</text>
     <text class="mapa-label mapa-label-zone" data-px="110" data-py="335" data-radius="145" x="165" y="345">Barra / Costa Nova / Vagueira / Areão</text>
-    <text class="mapa-label mapa-label-zone" data-px="750" data-py="285" data-radius="175" x="620" y="275">Baixo Vouga / Pateira</text>
-    <text class="mapa-label mapa-label-zone" data-px="1380" data-py="195" data-radius="185" x="1255" y="195">Médio Vouga / Ribeiradio</text>
-    <text class="mapa-label mapa-label-zone" data-px="1142" data-py="140" data-radius="115" x="1165" y="142">Vale do Caima</text>
+    <text class="mapa-label mapa-label-zone" data-px="750" data-py="285" data-radius="175" x="620" y="275">${baixoVougaLabel}</text>
+    <text class="mapa-label mapa-label-zone" data-px="1380" data-py="195" data-radius="185" x="1255" y="195">${medioVougaLabel}</text>
+    <text class="mapa-label mapa-label-zone" data-px="1142" data-py="140" data-radius="115" x="1165" y="142">${caimaLabel}</text>
 
     <g id="mapa-pins"></g>
   `;
 }
 
-function getCoimbraSvgInnerHtml() {
+function getCoimbraSvgInnerHtml(lang = "pt") {
+  const isEn = lang === "en";
+  const oceanLine1 = isEn ? "ATLANTIC" : "OCEANO";
+  const oceanLine2 = isEn ? "OCEAN" : "ATLÂNTICO";
+  const miraLabel = isEn
+    ? "Mira Coast &amp; Lagoon"
+    : "Costa &amp; Lagoa de Mira";
+  const tochaLabel = isEn ? "Tocha Coast" : "Costa da Tocha";
+  const baixoMondegoLabel = isEn ? "Lower Mondego" : "Baixo Mondego";
+  const medioMondegoLabel = isEn
+    ? "Middle Mondego / Penacova / Aguieira"
+    : "Médio Mondego / Penacova / Aguieira";
+
   return `
     <!-- Continente Coimbra -->
     <path class="mapa-terra" d="M 125,-220 L 1400,-220 L 1400,720 L 38,720 L 46,400 L 58,325 L 125,328 L 155,318 L 80,310 L 54,312 L 40,262 L 80,152 L 118,22 Z" />
@@ -363,18 +541,18 @@ function getCoimbraSvgInnerHtml() {
     </g>
 
     <!-- Referências geográficas fixas (sempre visíveis para orientação geral) -->
-    <text class="mapa-label mapa-label-ref" x="12" y="135">OCEANO</text>
-    <text class="mapa-label mapa-label-ref" x="12" y="149">ATLÂNTICO</text>
+    <text class="mapa-label mapa-label-ref" x="12" y="135">${oceanLine1}</text>
+    <text class="mapa-label mapa-label-ref" x="12" y="149">${oceanLine2}</text>
     <text class="mapa-label mapa-label-ref" x="275" y="135">Cantanhede</text>
     <text class="mapa-label mapa-label-ref" x="405" y="220">Coimbra</text>
     <text class="mapa-label mapa-label-ref" x="435" y="345">Condeixa / Soure</text>
 
     <!-- Zonas generalizadas (só aparecem quando há pinos ativos na respetiva área) -->
-    <text class="mapa-label mapa-label-zone" data-px="112" data-py="40" data-radius="85" x="132" y="42">Costa &amp; Lagoa de Mira</text>
-    <text class="mapa-label mapa-label-zone" data-px="75" data-py="158" data-radius="85" x="98" y="160">Costa da Tocha</text>
+    <text class="mapa-label mapa-label-zone" data-px="112" data-py="40" data-radius="85" x="132" y="42">${miraLabel}</text>
+    <text class="mapa-label mapa-label-zone" data-px="75" data-py="158" data-radius="85" x="98" y="160">${tochaLabel}</text>
     <text class="mapa-label mapa-label-zone" data-px="48" data-py="335" data-radius="115" x="75" y="338">Cabo Mondego / Figueira / Lavos / Leirosa</text>
-    <text class="mapa-label mapa-label-zone" data-px="205" data-py="295" data-radius="95" x="188" y="276">Baixo Mondego</text>
-    <text class="mapa-label mapa-label-zone" data-px="515" data-py="195" data-radius="145" x="455" y="264">Médio Mondego / Penacova / Aguieira</text>
+    <text class="mapa-label mapa-label-zone" data-px="205" data-py="295" data-radius="95" x="188" y="276">${baixoMondegoLabel}</text>
+    <text class="mapa-label mapa-label-zone" data-px="515" data-py="195" data-radius="145" x="455" y="264">${medioMondegoLabel}</text>
 
     <g id="mapa-pins"></g>
   `;
@@ -402,20 +580,49 @@ function updateZoneLabelsVisibility(visiblePoints) {
   });
 }
 
+function updateMapControlsLanguage() {
+  const lang = getMapLang();
+  const isEn = lang === "en";
+  const zoomInBtn = $("zoom-in");
+  const zoomOutBtn = $("zoom-out");
+  const zoomResetBtn = $("zoom-reset");
+
+  if (zoomInBtn) zoomInBtn.title = isEn ? "Zoom in" : "Aproximar";
+  if (zoomOutBtn) zoomOutBtn.title = isEn ? "Zoom out" : "Afastar";
+  if (zoomResetBtn) zoomResetBtn.title = isEn ? "Reset zoom" : "Repor";
+}
+
 function renderBaseMapForDistrito(distrito) {
   const svg = $("mapa-svg");
   if (!svg) return;
   const target = distrito === "coimbra" ? "coimbra" : "aveiro";
-  if (renderedMapDistrito === target) return;
+  const lang = getMapLang();
+  const distritoChanged = renderedMapDistrito !== target;
+
+  updateMapControlsLanguage();
+
+  if (!distritoChanged && renderedMapLang === lang) return;
 
   renderedMapDistrito = target;
+  renderedMapLang = lang;
   svg.setAttribute(
     "aria-label",
-    target === "coimbra" ? "Mapa de Pesca Coimbra" : "Mapa de Pesca Aveiro",
+    lang === "en"
+      ? target === "coimbra"
+        ? "Coimbra Fishing Map"
+        : "Aveiro Fishing Map"
+      : target === "coimbra"
+        ? "Mapa de Pesca Coimbra"
+        : "Mapa de Pesca Aveiro",
   );
   svg.innerHTML =
-    target === "coimbra" ? getCoimbraSvgInnerHtml() : getAveiroSvgInnerHtml();
-  mapView = { ...MAP_CONFIGS[target].defaultView };
+    target === "coimbra"
+      ? getCoimbraSvgInnerHtml(lang)
+      : getAveiroSvgInnerHtml(lang);
+
+  if (distritoChanged) {
+    mapView = { ...MAP_CONFIGS[target].defaultView };
+  }
   updateViewBox();
 }
 
@@ -423,13 +630,17 @@ function initMap() {
   const box = $("mapa-pesqueiros");
   if (!box) return;
 
+  const lang = getMapLang();
+  const isEn = lang === "en";
   renderedMapDistrito = null;
+  renderedMapLang = null;
+
   box.innerHTML = `
-    <svg id="mapa-svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" aria-label="Mapa de Pesca" style="cursor:grab"></svg>
+    <svg id="mapa-svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" aria-label="${isEn ? "Fishing Map" : "Mapa de Pesca"}" style="cursor:grab"></svg>
     <div style="position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:4px;z-index:3;">
-      <button type="button" id="zoom-in" class="icon-btn" style="padding:0.25rem 0.55rem;" title="Aproximar">+</button>
-      <button type="button" id="zoom-out" class="icon-btn" style="padding:0.25rem 0.55rem;" title="Afastar">−</button>
-      <button type="button" id="zoom-reset" class="icon-btn" style="padding:0.25rem 0.45rem;font-size:0.75rem;" title="Repor">↺</button>
+      <button type="button" id="zoom-in" class="icon-btn" style="padding:0.25rem 0.55rem;" title="${isEn ? "Zoom in" : "Aproximar"}">+</button>
+      <button type="button" id="zoom-out" class="icon-btn" style="padding:0.25rem 0.55rem;" title="${isEn ? "Zoom out" : "Afastar"}">−</button>
+      <button type="button" id="zoom-reset" class="icon-btn" style="padding:0.25rem 0.45rem;font-size:0.75rem;" title="${isEn ? "Reset zoom" : "Repor"}">↺</button>
     </div>
     <div id="mapa-popup" class="mapa-popup" hidden></div>
   `;
@@ -501,6 +712,7 @@ function initMap() {
       !e.target.closest(".local-link")
     ) {
       popup.hidden = true;
+      activePopupLocal = null;
       setSelectedPin(null);
     }
   });
@@ -508,6 +720,7 @@ function initMap() {
 
 function updateMapMarkers(groups) {
   const activeDistrito = getActiveMapDistrito();
+  const prevPopupLocal = activePopupLocal;
   renderBaseMapForDistrito(activeDistrito);
 
   const pinsLayer = $("mapa-pins");
@@ -516,6 +729,7 @@ function updateMapMarkers(groups) {
 
   pinsLayer.innerHTML = "";
   if (popup) popup.hidden = true;
+  activePopupLocal = null;
 
   const svgNS = pinsLayer.namespaceURI;
   const visiblePoints = [];
@@ -548,6 +762,10 @@ function updateMapMarkers(groups) {
   });
 
   updateZoneLabelsVisibility(visiblePoints);
+
+  if (prevPopupLocal && groups.has(prevPopupLocal)) {
+    openMapPopup(prevPopupLocal, groups.get(prevPopupLocal));
+  }
 
   if (activeDistrito === "aveiro" && visiblePoints.length > 0) {
     const hasInland = visiblePoints.some(([cx]) => cx > 750);
