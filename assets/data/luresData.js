@@ -1,3 +1,4 @@
+// ============================================================================
 window.EQUIP_DATA = window.EQUIP_DATA || {};
 
 EQUIP_DATA.amostras = [
@@ -16,8 +17,8 @@ EQUIP_DATA.amostras = [
       en: "The front diving lip makes the lure dive and swim with a tight wobble when retrieved. Ideal for channels, jetties, surf zones, and riverbanks.",
     },
     use: {
-      pt: "Robalo, baila, achigã, truta-fário · Recolha contínua lenta com pausas ou pequenos toques de ponteira (twitching).",
-      en: "Sea bass, spotted bass, largemouth bass, brown trout · Slow steady retrieve with pauses or light rod twitches.",
+      pt: "Robalo, corvina, achigã, truta-fário · Recolha contínua lenta com pausas ou pequenos toques de ponteira (twitching).",
+      en: "Sea bass, meagre, largemouth bass, brown trout · Slow steady retrieve with pauses or light rod twitches.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M18 32 L6 24 M18 32 L6 40" stroke-width="1.5"/>
@@ -50,8 +51,8 @@ EQUIP_DATA.amostras = [
       en: "Vibrates or shimmies at ultra-slow speeds or on the fall, letting you work close to the bottom, cover, and weeds with minimal snag risk.",
     },
     use: {
-      pt: "Robalo, linguado, baila, achigã, truta-fário · Recolha linear junto ao fundo, dentes de serra ou queda livre junto a obstáculos.",
-      en: "Sea bass, flounder, largemouth bass, brown trout · Slow bottom-hugging retrieve, lift-and-drop, or free-fall near cover.",
+      pt: "Robalo, corvina, achigã, carapau · Recolha linear junto ao fundo, dentes de serra ou queda livre junto a obstáculos.",
+      en: "Sea bass, meagre, largemouth bass, horse mackerel · Slow bottom-hugging retrieve, lift-and-drop, or free-fall near cover.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M26 32 C26 22, 42 22, 44 32 C42 42, 26 42, 26 32 Z" fill="var(--channel)" fill-opacity="0.35"/>
@@ -113,8 +114,8 @@ EQUIP_DATA.amostras = [
       en: "Displaces water with heavy thump and flash even in stained water, deflecting cleanly off wood, rocks, and river or reservoir cover.",
     },
     use: {
-      pt: "Achigã, barbo-comum, escalo-do-norte · Recolha contínua variando a velocidade junto a margens, troncos e estruturas.",
-      en: "Largemouth bass, Iberian barbel, northern chub · Steady retrieve varying speed along banks, timber, and structure.",
+      pt: "Achigã · Recolha contínua variando a velocidade junto a margens, troncos e estruturas.",
+      en: "Largemouth bass · Steady retrieve varying speed along banks, timber, and structure.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M14 34 L28 34"/>
@@ -144,7 +145,7 @@ EQUIP_DATA.amostras = [
       en: "Imitates a small school of fleeing fry. Weighted at the bottom with a sinker or casting jig for long casts and mid-water retrieval.",
     },
     use: {
-      pt: "Cavala, carapau, sarda · Lançar e recolher com pequenos puxões suaves a meia-água.",
+      pt: "Cavala, carapau · Lançar e recolher com pequenos puxões suaves a meia-água.",
       en: "Mackerel, horse mackerel · Cast and retrieve with gentle lifts through mid-water.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -174,7 +175,7 @@ EQUIP_DATA.amostras = [
       en: "At sea it achieves long casting distances; in rivers inline spinners and spoons excel in currents and oxygenated pools.",
     },
     use: {
-      pt: "Cavala, robalo, baila, truta-fário, escalo-do-norte · Recolha contínua a meia-água, contra a corrente ou dente de serra.",
+      pt: "Cavala, robalo, truta-fário, escalo-do-norte · Recolha contínua a meia-água, contra a corrente ou dente de serra.",
       en: "Mackerel, sea bass, brown trout, northern chub · Steady mid-water retrieve, against current, or jigging.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -203,8 +204,8 @@ EQUIP_DATA.amostras = [
       en: "Balanced to sink at a ~45° angle keeping tail crowns off the bottom. Built for targeting cuttlefish and squid near piers and mixed ground.",
     },
     use: {
-      pt: "Choco, lula · Deixar tocar no fundo, dar 2 a 3 puxões secos (darting) e deixar planar novamente.",
-      en: "Cuttlefish, squid · Let sink to bottom, impart 2–3 sharp upward jerks, then allow a controlled glide.",
+      pt: "Choco · Deixar tocar no fundo, dar 2 a 3 puxões secos (darting) e deixar planar novamente.",
+      en: "Cuttlefish · Let sink to bottom, impart 2–3 sharp upward jerks, then allow a controlled glide.",
     },
     svg: `<svg viewBox="0 0 180 64" width="180" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M24 32 C48 18, 108 20, 144 32 C108 42, 48 42, 24 32 Z" fill="var(--channel)" fill-opacity="0.18"/>

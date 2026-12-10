@@ -285,6 +285,21 @@ function slugify(text) {
   return "local-" + text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
+function parseLocalTitleAndNotice(rawName) {
+  const str = String(rawName || "").trim();
+  const match = str.match(/^(.*?)\s*\[(?:Aviso|Notice):\s*([^\]]+)\]\s*$/i);
+  if (match) {
+    return {
+      cleanName: match[1].trim(),
+      notice: match[2].trim(),
+    };
+  }
+  return {
+    cleanName: str,
+    notice: "",
+  };
+}
+
 function resetAllFilters() {
   if (els.busca) els.busca.value = "";
   if (els.mes) els.mes.value = getDefaultMonthStr();
@@ -302,17 +317,22 @@ function resetAllFilters() {
 }
 
 function getLocalDirectionsUrl(localName) {
+  const { cleanName } = parseLocalTitleAndNotice(localName);
   const coords =
     typeof getCoordByLocalName === "function"
-      ? getCoordByLocalName(localName)
-      : typeof COORDS !== "undefined" && COORDS[localName]
-        ? COORDS[localName]
+      ? getCoordByLocalName(cleanName)
+      : typeof COORDS !== "undefined" && COORDS[cleanName]
+        ? COORDS[cleanName]
         : null;
 
   if (Array.isArray(coords) && coords.length >= 2) {
     return `https://www.google.com/maps/dir/?api=1&destination=${coords[0]},${coords[1]}`;
   }
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(localName + ", Aveiro, Portugal")}`;
+  const distLabel =
+    typeof currentDistrito !== "undefined" && currentDistrito === "coimbra"
+      ? "Coimbra"
+      : "Aveiro";
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(cleanName + ", " + distLabel + ", Portugal")}`;
 }
 
 function render() {
@@ -375,25 +395,33 @@ function render() {
 
   els.lista.innerHTML = [...groups]
     .map(([name, items]) => {
+      const { cleanName, notice } = parseLocalTitleAndNotice(name);
       const tideHref =
         typeof getLocalTideUrl === "function"
-          ? getLocalTideUrl(name)
-          : "https://tabuademares.com/pt/aveiro/aveiro#_mares";
-      const dirHref = getLocalDirectionsUrl(name);
+          ? getLocalTideUrl(cleanName)
+          : typeof currentDistrito !== "undefined" &&
+              currentDistrito === "coimbra"
+            ? "https://tabuademares.com/pt/coimbra/figueira-da-foz#_mares"
+            : "https://tabuademares.com/pt/aveiro/aveiro#_mares";
+      const dirHref = getLocalDirectionsUrl(cleanName);
       const tideBtnHtml = tideHref
         ? `<a href="${tideHref}" target="_blank" rel="noopener noreferrer" class="equip-decathlon-link local-tide-link" title="${tideLinkTitle}">${tideLinkLabel}</a>`
+        : "";
+      const noticeHtml = notice
+        ? `<p class="local-notice" style="margin:0.2rem 0 0.45rem;font-size:0.84rem;font-weight:600;color:var(--diff-avancado-ink);">⚠️ ${notice}</p>`
         : "";
       return `
     <section class="local" id="${slugify(name)}">
       <h2 class="local-header">
         <button type="button" class="local-link" data-local="${name}" title="${t.verNoMapa}">
-          <span>${name}</span>
+          <span>${cleanName}</span>
         </button>
         <div class="local-actions">
           <a href="${dirHref}" target="_blank" rel="noopener noreferrer" class="equip-decathlon-link local-tide-link local-dir-link" title="${dirLinkTitle}">${dirLinkLabel}</a>
           ${tideBtnHtml}
         </div>
       </h2>
+      ${noticeHtml}
       <p class="tipo">${[...new Set(items.map((i) => i.tipo))].join(" · ")}</p>
       ${items
         .map(
@@ -460,26 +488,97 @@ window.jumpToSpecies = function (speciesName) {
     if (pesqBtn) pesqBtn.click();
   }
 
+  const normalize = (s) =>
+    String(s || "")
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .toLowerCase()
+      .replace(/s$/, "")
+      .trim();
+
+  const target = normalize(speciesName);
+
+  const matchesSpecies = (peixeValue) => {
+    if (!peixeValue) return false;
+    const val = normalize(peixeValue);
+    return val === target || val.includes(target) || target.includes(val);
+  };
+
+  // Verifica se a espécie existe no distrito atual; se não existir, procura no próximo distrito disponível
+  if (
+    typeof rows !== "undefined" &&
+    Array.isArray(rows) &&
+    typeof currentDistrito !== "undefined"
+  ) {
+    const hasInCurrent = rows.some(
+      (r) => r.distrito === currentDistrito && matchesSpecies(r.peixe),
+    );
+
+    if (!hasInCurrent) {
+      const availableDistricts = [
+        ...new Set(
+          rows.filter((r) => matchesSpecies(r.peixe)).map((r) => r.distrito),
+        ),
+      ];
+
+      if (availableDistricts.length > 0) {
+        const nextDistrict = availableDistricts[0];
+
+        if (typeof setDistrict === "function") {
+          setDistrict(nextDistrict);
+        } else if (typeof changeDistrict === "function") {
+          changeDistrict(nextDistrict);
+        } else {
+          currentDistrito = nextDistrict;
+          try {
+            localStorage.setItem("almanac-distrito", nextDistrict);
+            sessionStorage.setItem("almanac-distrito", nextDistrict);
+          } catch (e) {}
+
+          const districtSelect =
+            document.getElementById("distrito") ||
+            document.getElementById("district") ||
+            document.getElementById("select-distrito");
+          if (districtSelect) {
+            districtSelect.value = nextDistrict;
+          }
+
+          document
+            .querySelectorAll(
+              "[data-distrito], [data-district], .distrito-btn, .district-btn",
+            )
+            .forEach((btn) => {
+              const btnDist = btn.dataset.distrito || btn.dataset.district;
+              if (btnDist) {
+                btn.classList.toggle("active", btnDist === nextDistrict);
+                btn.setAttribute(
+                  "aria-pressed",
+                  String(btnDist === nextDistrict),
+                );
+              }
+            });
+
+          populateFilters(false);
+        }
+      }
+    }
+  }
+
   if (els.busca) els.busca.value = "";
   if (els.tipo) els.tipo.value = "";
   if (els.hip) els.hip.value = "";
   selectedLocal = null;
 
+  // Garante que o dropdown de espécies está atualizado para o distrito ativo
   if (els.peixe) {
-    const normalize = (s) =>
-      String(s || "")
-        .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
-        .toLowerCase()
-        .replace(/s$/, "")
-        .trim();
+    const findMatchOpt = () =>
+      Array.from(els.peixe.options).find((opt) => matchesSpecies(opt.value));
 
-    const target = normalize(speciesName);
-    const matchOpt = Array.from(els.peixe.options).find((opt) => {
-      if (!opt.value) return false;
-      const val = normalize(opt.value);
-      return val === target || val.includes(target) || target.includes(val);
-    });
+    let matchOpt = findMatchOpt();
+    if (!matchOpt) {
+      populateFilters(false);
+      matchOpt = findMatchOpt();
+    }
 
     if (matchOpt) {
       els.peixe.value = matchOpt.value;

@@ -13,7 +13,7 @@ EQUIP_DATA.checklist = {
     { id: "todas", pt: "Todas", en: "All" },
     { id: "spinning", pt: "Spinning", en: "Spinning" },
     { id: "boia", pt: "Bóia", en: "Float" },
-    { id: "fundo", pt: "Fundo", en: "Bottom" },
+    { id: "fundo", pt: "Fundo / Surfcasting", en: "Bottom / Surfcasting" },
     { id: "eging", pt: "Eging (Choco/Lula)", en: "Eging (Squid)" },
   ],
   grupos: [
@@ -38,9 +38,9 @@ EQUIP_DATA.checklist = {
         },
         {
           id: "lanterna-frontal",
-          tags: ["todas", "eging", "spinning"],
-          pt: "Lanterna frontal (essencial ao amanhecer, anoitecer ou eging noturno)",
-          en: "Headlamp (essential at dawn, dusk or night eging)",
+          tags: ["todas", "eging", "spinning", "fundo"],
+          pt: "Lanterna frontal (essencial ao amanhecer, anoitecer, eging ou surfcasting noturno)",
+          en: "Headlamp (essential at dawn, dusk, night eging, or night surfcasting)",
         },
         {
           id: "calcado-aderente",
@@ -84,8 +84,8 @@ EQUIP_DATA.checklist = {
         {
           id: "pano-balde",
           tags: ["todas"],
-          pt: "Pano velho para limpar as mãos + balde dobrável",
-          en: "Old rag for hands + collapsible bucket with rope",
+          pt: "Pano velho para limpar as mãos e o equipamento + balde dobrável",
+          en: "Old rag for hands and gear + collapsible bucket with rope",
         },
         {
           id: "regua-medida",
@@ -105,26 +105,32 @@ EQUIP_DATA.checklist = {
         {
           id: "cana-carreto",
           tags: ["todas"],
-          pt: "Cana Caperlan U Fish 2.40 m + carreto Bauxit 3000 (travão testado)",
-          en: "Caperlan U Fish 2.40 m rod + Bauxit 3000 reel (drag checked)",
+          pt: "Cana e carreto adequados à técnica do dia (Polivalente/Ligeira ou Surfcasting) com travão testado",
+          en: "Rod and reel suited to today's technique (All-round Light or Surfcasting) with drag checked",
+        },
+        {
+          id: "suporte-cana",
+          tags: ["fundo"],
+          pt: "Suporte / espeto de cana (essencial na praia aberta para surfcasting ou margens de areia)",
+          en: "Rod holder / sand spike (essential on open beaches for surfcasting or sandy banks)",
         },
         {
           id: "bobine-estrope",
           tags: ["todas"],
-          pt: "Bobine de Fluorocarbono (0,22–0,26 mm) para refazer estralhos",
-          en: "Fluorocarbon spool (0.22–0.26 mm) for tying new leaders",
+          pt: "Bobine de Fluorocarbono (0,22–0,30 mm) para refazer estralhos",
+          en: "Fluorocarbon spool (0.22–0.30 mm) for tying new leaders",
         },
         {
           id: "anzois-destorcedores",
           tags: ["boia", "fundo"],
-          pt: "Caixa com anzóis (n.º 4 a 12, incluindo sem barbela para rio), destorcedores e missangas",
-          en: "Tackle box with hooks (#4 to #12, including barbless for rivers), barrel swivels and beads",
+          pt: "Caixa com anzóis (n.º 2/0 a 12, incluindo sem barbela para rio), destorcedores e missangas",
+          en: "Tackle box with hooks (#2/0 to #12, including barbless for rivers), barrel swivels and beads",
         },
         {
           id: "chumbadas-fundo",
           tags: ["fundo"],
-          pt: "Chumbadas de correr / pêra / olivette (10–25 g) + destorcedores com alfinete",
-          en: "Running / pear / olivette sinkers (10–25 g) + snap swivels",
+          pt: "Chumbadas adequadas à cana (10–25 g para fundo ligeiro; 115–140 g pirâmide/aranha para surfcasting) + destorcedores com alfinete",
+          en: "Sinkers suited to your rod (10–25 g for light bottom; 115–140 g pyramid/grip for surfcasting) + snap swivels",
         },
         {
           id: "boias-correr",
@@ -147,8 +153,8 @@ EQUIP_DATA.checklist = {
         {
           id: "iscos-naturais",
           tags: ["boia", "fundo"],
-          pt: "Isco natural (minhoca, camarão, berbigão, milho doce, asticot, pão/massa) + faca pequena",
-          en: "Natural bait (worms, shrimp, cockles, sweetcorn, maggots, bread/paste) + small bait knife",
+          pt: "Isco natural (casulo, minhoca, camarão, berbigão, lula/sardinha, milho, asticot, pão) + faca pequena e fio elástico",
+          en: "Natural bait (ragworm, worms, shrimp, cockles, squid/sardine, corn, maggots, bread) + small bait knife & bait elastic",
         },
       ],
     },

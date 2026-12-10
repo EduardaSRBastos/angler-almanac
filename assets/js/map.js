@@ -1,6 +1,7 @@
 // --- Mapa Interativo SVG ---
 const COORDS = {
   "Praia de Espinho (Espinho)": [41.0085511, -8.6469346],
+  "Praia de Esmoriz / Barrinha (Ovar)": [40.9612, -8.6538],
   "Praia de Cortegaça (Ovar)": [40.9415, -8.6592],
   "Cais da Tijosa / Canal de Ovar (Ovar)": [40.8208118, -8.6495373],
   "Cais do Carregal (Ovar)": [40.8481, -8.6582],
@@ -19,6 +20,7 @@ const COORDS = {
   "Molhe Norte da Barra / São Jacinto (Aveiro)": [40.6442388, -8.761862],
   "Quebramar Norte da Barra / São Jacinto (Aveiro)": [40.6442388, -8.761862],
   "Praia de São Jacinto (Aveiro)": [40.6685, -8.746],
+  "Cais do Rio Novo do Príncipe (Cacia, Aveiro)": [40.6845, -8.6165],
   "Canal de Mira / Jardim Oudinot (Gafanha da Nazaré, Ílhavo)": [
     40.6355, -8.729,
   ],
@@ -26,26 +28,47 @@ const COORDS = {
   "Forte da Barra (Gafanha da Nazaré, Ílhavo)": [40.6447567, -8.7319437],
   "Triângulo / Meia Laranja (Canal de Mira, Ílhavo)": [40.6368, -8.7368],
   "Cais da Bruxa / Gafanha da Encarnação (Ílhavo)": [40.6135, -8.741],
+  "Cais da Costa Nova / Canal de Mira (Ílhavo)": [40.6148, -8.7485],
   "Quebramar Sul da Barra / Costa Nova (Ílhavo)": [40.6408, -8.7565],
   "Molhe Sul da Barra / Costa Nova (Ílhavo)": [40.6422, -8.7525],
   "Molhes da Costa Nova (Ílhavo)": [40.612, -8.7565],
   "Praia da Barra / Costa Nova (Ílhavo)": [40.6285, -8.752],
   "Praia da Vagueira / Molhes (Vagos)": [40.5593161, -8.7718947],
+  "Praia do Areão (Vagos)": [40.5175, -8.7845],
+  "Pateira de Fermentelos (Águeda / Oliveira do Bairro)": [40.5785, -8.5235],
   "Ponte de Requeixo - Rio Vouga (Aveiro)": [40.5915091, -8.5255351],
   "Rio Vouga - Macinhata do Vouga / Carvoeiro (Águeda)": [
     40.6828963, -8.4329282,
   ],
   "Poço de Santiago - Rio Vouga (Sever do Vouga)": [40.6995187, -8.3763064],
+  "Albufeira de Ribeiradio / Ermida (Sever do Vouga)": [40.7335, -8.3345],
   "Rio Caima - Telhadela (Albergaria-a-Velha)": [40.7617352, -8.4523197],
   "Rio Águeda - Ponte de Requeixo / Óis da Ribeira (Águeda)": [
     40.5763071, -8.5125013,
   ],
+  // --- Distrito de Coimbra ---
+  "Praia de Mira / Paredão do Poço da Cruz (Mira)": [40.4578, -8.8035],
+  "Praia da Tocha (Cantanhede)": [40.3298, -8.8435],
+  "Praia de Quiaios / Cabo Mondego (Figueira da Foz)": [40.2055, -8.8915],
+  "Praia de Buarcos / Tamargueira (Figueira da Foz)": [40.1635, -8.8865],
+  "Molhe Norte da Barra / Buarcos (Figueira da Foz)": [40.1452, -8.8755],
+  "Molhe Sul / Cabedelo (Figueira da Foz)": [40.1415, -8.8712],
+  "Praia do Seixo / Palheiros de Mira (Mira)": [40.4885, -8.7955],
+  "Praia da Costa de Lavos / Hospital (Figueira da Foz)": [40.0885, -8.8815],
+  "Praia da Leirosa / Costa de Lavos (Figueira da Foz)": [40.0565, -8.8875],
+  "Cais da Gala / Estuário do Mondego (Figueira da Foz)": [40.1375, -8.8455],
+  "Lagoa de Mira / Lagoa dos Cedros (Mira)": [40.4515, -8.7925],
+  "Rio Mondego - Montemor-o-Velho": [40.1715, -8.6855],
+  "Rio Mondego - Açude-Ponte (Coimbra)": [40.2145, -8.4365],
+  "Rio Mondego - Penacova / Livraria do Mondego": [40.2685, -8.2815],
+  "Albufeira da Aguieira (Penacova / Mortágua)": [40.3415, -8.1965],
 };
 
 function normalizeLocalKey(str) {
   return String(str || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\([^)]*licen[cç]a[^)]*\)/gi, "")
     .replace(/[-–—]/g, " ")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
@@ -72,34 +95,73 @@ function getCoordByLocalName(localName) {
   return null;
 }
 
+function getActiveMapDistrito() {
+  return typeof currentDistrito !== "undefined" && currentDistrito === "coimbra"
+    ? "coimbra"
+    : "aveiro";
+}
+
 function geoToSvg(lat, lon) {
-  const minLat = 40.595,
+  if (getActiveMapDistrito() === "coimbra") {
+    const minLat = 40.03,
+      maxLat = 40.51;
+    const minLon = -8.94,
+      maxLon = -8.17;
+    const x = ((lon - minLon) / (maxLon - minLon)) * 600;
+    const y = ((maxLat - lat) / (maxLat - minLat)) * 420;
+    return [Math.round(x), Math.round(y)];
+  }
+
+  const minLat = 40.505,
     maxLat = 40.89;
-  const minLon = -8.785,
+  const minLon = -8.795,
     maxLon = -8.615;
   const x = ((lon - minLon) / (maxLon - minLon)) * 600;
   const y = ((maxLat - lat) / (maxLat - minLat)) * 420;
   return [Math.round(x), Math.round(y)];
 }
 
-const MIN_MAP_W = 420;
-const MAX_MAP_W = 1100;
+const MAP_CONFIGS = {
+  aveiro: {
+    minW: 420,
+    maxW: 1200,
+    defaultView: { x: 0, y: 0, w: 600, h: 420 },
+    bounds: { minX: -40, maxX: 1850, minY: -220, maxY: 560 },
+  },
+  coimbra: {
+    minW: 360,
+    maxW: 880,
+    defaultView: { x: 0, y: 0, w: 600, h: 420 },
+    bounds: { minX: -60, maxX: 820, minY: -80, maxY: 520 },
+  },
+};
+
+let renderedMapDistrito = null;
 let mapView = { x: 0, y: 0, w: 600, h: 420 };
-const BOUNDS = { minX: 0, maxX: 1550, minY: -220, maxY: 500 };
+
+function getCurrentMapConfig() {
+  return MAP_CONFIGS[getActiveMapDistrito()] || MAP_CONFIGS.aveiro;
+}
 
 function clampView() {
-  mapView.x = Math.max(
-    BOUNDS.minX,
-    Math.min(BOUNDS.maxX - mapView.w, mapView.x),
-  );
+  const { bounds } = getCurrentMapConfig();
+  const boundsW = bounds.maxX - bounds.minX;
+  if (mapView.w >= boundsW) {
+    mapView.x = bounds.minX;
+  } else {
+    mapView.x = Math.max(
+      bounds.minX,
+      Math.min(bounds.maxX - mapView.w, mapView.x),
+    );
+  }
 
-  const boundsH = BOUNDS.maxY - BOUNDS.minY;
+  const boundsH = bounds.maxY - bounds.minY;
   if (mapView.h >= boundsH) {
-    mapView.y = BOUNDS.minY;
+    mapView.y = bounds.minY;
   } else {
     mapView.y = Math.max(
-      BOUNDS.minY,
-      Math.min(BOUNDS.maxY - mapView.h, mapView.y),
+      bounds.minY,
+      Math.min(bounds.maxY - mapView.h, mapView.y),
     );
   }
 }
@@ -210,8 +272,8 @@ function focusLocalOnMap(localName) {
   mapBox.scrollIntoView({ behavior: "smooth", block: "center" });
 
   const [cx, cy] = geoToSvg(coords[0], coords[1]);
-  mapView.w = 480;
-  mapView.h = 480 * (420 / 600);
+  mapView.w = 460;
+  mapView.h = 460 * (420 / 600);
   mapView.x = cx - mapView.w / 2;
   mapView.y = cy - mapView.h / 2 + 25;
   updateViewBox();
@@ -219,56 +281,151 @@ function focusLocalOnMap(localName) {
   openMapPopup(localName, items);
 }
 
+function getAveiroSvgInnerHtml() {
+  return `
+    <!-- Continente Aveiro -->
+    <path class="mapa-terra" d="M 380,-400 L 2200,-400 L 2200,720 L 40,720 L 145,285 L 225,265 L 280,235 L 355,195 L 405,155 L 425,110 L 455,80 L 475,35 Z" />
+    <!-- Restinga Norte (Espinho - São Jacinto) -->
+    <path class="mapa-terra" d="M 365,-400 L 475,-400 L 450,0 L 428,70 L 375,130 L 342,175 L 265,220 L 170,258 L 142,262 L 148,245 L 230,185 L 308,105 Z" />
+    <!-- Restinga Sul (Barra - Costa Nova - Vagueira - Areão) -->
+    <path class="mapa-terra" d="M 135,274 L 190,276 L 125,375 L 45,455 L -15,720 L -60,720 L 25,415 Z" />
+    <!-- Ilhas interiores da Ria de Aveiro -->
+    <path class="mapa-terra" d="M 365,148 L 392,144 L 388,170 L 355,178 Z" />
+    <path class="mapa-terra" d="M 300,204 L 338,196 L 328,222 L 290,226 Z" />
+
+    <!-- Pateira de Fermentelos -->
+    <ellipse cx="905" cy="340" rx="14" ry="9" fill="#6aa6c8" opacity="0.88" />
+
+    <!-- Albufeira de Ribeiradio / Ermida -->
+    <ellipse cx="1535" cy="172" rx="16" ry="8" transform="rotate(-12 1535 172)" fill="#6aa6c8" opacity="0.88" />
+
+    <!-- Cursos dos rios interiores (Aveiro) -->
+    <g fill="none" stroke="#6aa6c8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+      <!-- Rio Vouga -->
+      <path d="M 395,245 C 560,275 760,310 900,325 C 1020,302 1125,255 1207,225 C 1280,215 1340,210 1397,207 C 1465,195 1535,175 1625,162" stroke-width="5.5" />
+      <!-- Rio Caima -->
+      <path d="M 1180,20 C 1165,70 1145,108 1142,140 C 1146,180 1162,210 1182,235" stroke-width="4" />
+      <!-- Rio Águeda / Pateira -->
+      <path d="M 900,325 C 920,335 935,340 943,342 C 1000,348 1070,358 1150,368" stroke-width="4" />
+    </g>
+
+    <!-- Símbolo minimalista do Norte no mar -->
+    <g transform="translate(55, 65)" aria-hidden="true" opacity="0.72">
+      <circle cx="0" cy="0" r="16" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.3" />
+      <polygon points="0,-13 3.5,2 0,-1 -3.5,2" fill="#dc2626" />
+      <polygon points="0,13 3.5,-2 0,1 -3.5,-2" fill="currentColor" fill-opacity="0.3" />
+      <text x="0" y="-19" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" letter-spacing="0.06em">N</text>
+    </g>
+
+    <!-- Referências geográficas fixas (sempre visíveis para orientação geral) -->
+    <text class="mapa-label mapa-label-ref" x="30" y="145">OCEANO ATLÂNTICO</text>
+    <text class="mapa-label mapa-label-ref" x="405" y="242">Aveiro</text>
+    <text class="mapa-label mapa-label-ref" x="1120" y="295">Águeda</text>
+    <text class="mapa-label mapa-label-ref" x="1055" y="95">Albergaria-a-Velha</text>
+    <text class="mapa-label mapa-label-ref" x="1435" y="150">Sever do Vouga</text>
+
+    <!-- Zonas generalizadas (só aparecem quando há pinos ativos na respetiva área) -->
+    <text class="mapa-label mapa-label-zone" data-px="475" data-py="-95" data-radius="115" x="505" y="-90">Espinho / Esmoriz / Cortegaça</text>
+    <text class="mapa-label mapa-label-zone" data-px="450" data-py="45" data-radius="95" x="480" y="50">Ovar / Furadouro</text>
+    <text class="mapa-label mapa-label-zone" data-px="490" data-py="130" data-radius="95" x="485" y="125">Estarreja / Murtosa</text>
+    <text class="mapa-label mapa-label-zone" data-px="230" data-py="190" data-radius="95" x="255" y="178">Torreira / São Jacinto</text>
+    <text class="mapa-label mapa-label-zone" data-px="110" data-py="335" data-radius="145" x="165" y="345">Barra / Costa Nova / Vagueira / Areão</text>
+    <text class="mapa-label mapa-label-zone" data-px="750" data-py="285" data-radius="175" x="620" y="275">Baixo Vouga / Pateira</text>
+    <text class="mapa-label mapa-label-zone" data-px="1380" data-py="195" data-radius="185" x="1255" y="195">Médio Vouga / Ribeiradio</text>
+    <text class="mapa-label mapa-label-zone" data-px="1142" data-py="140" data-radius="115" x="1165" y="142">Vale do Caima</text>
+
+    <g id="mapa-pins"></g>
+  `;
+}
+
+function getCoimbraSvgInnerHtml() {
+  return `
+    <!-- Continente Coimbra -->
+    <path class="mapa-terra" d="M 125,-220 L 1400,-220 L 1400,720 L 38,720 L 46,400 L 58,325 L 125,328 L 155,318 L 80,310 L 54,312 L 40,262 L 80,152 L 118,22 Z" />
+
+    <!-- Lagoa de Mira / Lagoa dos Cedros -->
+    <ellipse cx="115" cy="51" rx="7" ry="12" fill="#6aa6c8" opacity="0.88" />
+
+    <!-- Albufeira da Aguieira -->
+    <ellipse cx="585" cy="148" rx="18" ry="8" transform="rotate(-24 585 148)" fill="#6aa6c8" opacity="0.88" />
+
+    <!-- Curso do Rio Mondego (Aguieira / Penacova -> Coimbra -> Montemor-o-Velho -> Estuário/Barra) -->
+    <g fill="none" stroke="#6aa6c8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+      <path d="M 54,316 C 85,322 125,320 165,310 C 212,292 265,278 325,268 C 375,260 405,252 440,242 C 478,230 505,216 518,205 C 545,188 575,165 615,135" stroke-width="5.5" />
+    </g>
+
+    <!-- Símbolo minimalista do Norte no mar -->
+    <g transform="translate(36, 48)" aria-hidden="true" opacity="0.72">
+      <circle cx="0" cy="0" r="15" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.3" />
+      <polygon points="0,-12 3.2,2 0,-1 -3.2,2" fill="#dc2626" />
+      <polygon points="0,12 3.2,-2 0,1 -3.2,-2" fill="currentColor" fill-opacity="0.3" />
+      <text x="0" y="-18" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" letter-spacing="0.06em">N</text>
+    </g>
+
+    <!-- Referências geográficas fixas (sempre visíveis para orientação geral) -->
+    <text class="mapa-label mapa-label-ref" x="12" y="135">OCEANO</text>
+    <text class="mapa-label mapa-label-ref" x="12" y="149">ATLÂNTICO</text>
+    <text class="mapa-label mapa-label-ref" x="275" y="135">Cantanhede</text>
+    <text class="mapa-label mapa-label-ref" x="405" y="220">Coimbra</text>
+    <text class="mapa-label mapa-label-ref" x="435" y="345">Condeixa / Soure</text>
+
+    <!-- Zonas generalizadas (só aparecem quando há pinos ativos na respetiva área) -->
+    <text class="mapa-label mapa-label-zone" data-px="112" data-py="40" data-radius="85" x="132" y="42">Costa &amp; Lagoa de Mira</text>
+    <text class="mapa-label mapa-label-zone" data-px="75" data-py="158" data-radius="85" x="98" y="160">Costa da Tocha</text>
+    <text class="mapa-label mapa-label-zone" data-px="48" data-py="335" data-radius="115" x="75" y="338">Cabo Mondego / Figueira / Lavos / Leirosa</text>
+    <text class="mapa-label mapa-label-zone" data-px="205" data-py="295" data-radius="95" x="188" y="276">Baixo Mondego</text>
+    <text class="mapa-label mapa-label-zone" data-px="515" data-py="195" data-radius="145" x="455" y="264">Médio Mondego / Penacova / Aguieira</text>
+
+    <g id="mapa-pins"></g>
+  `;
+}
+
+function updateZoneLabelsVisibility(visiblePoints) {
+  const svg = $("mapa-svg");
+  if (!svg) return;
+
+  svg.querySelectorAll(".mapa-label-zone").forEach((lbl) => {
+    const lx = Number(lbl.dataset.px);
+    const ly = Number(lbl.dataset.py);
+    const maxDist = Number(lbl.dataset.radius) || 95;
+
+    if (Number.isNaN(lx) || Number.isNaN(ly)) {
+      lbl.style.display = "";
+      return;
+    }
+
+    const hasNearbyPin = visiblePoints.some(
+      ([px, py]) => Math.hypot(px - lx, py - ly) <= maxDist,
+    );
+
+    lbl.style.display = hasNearbyPin ? "" : "none";
+  });
+}
+
+function renderBaseMapForDistrito(distrito) {
+  const svg = $("mapa-svg");
+  if (!svg) return;
+  const target = distrito === "coimbra" ? "coimbra" : "aveiro";
+  if (renderedMapDistrito === target) return;
+
+  renderedMapDistrito = target;
+  svg.setAttribute(
+    "aria-label",
+    target === "coimbra" ? "Mapa de Pesca Coimbra" : "Mapa de Pesca Aveiro",
+  );
+  svg.innerHTML =
+    target === "coimbra" ? getCoimbraSvgInnerHtml() : getAveiroSvgInnerHtml();
+  mapView = { ...MAP_CONFIGS[target].defaultView };
+  updateViewBox();
+}
+
 function initMap() {
   const box = $("mapa-pesqueiros");
   if (!box) return;
 
+  renderedMapDistrito = null;
   box.innerHTML = `
-    <svg id="mapa-svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" aria-label="Mapa da Ria de Aveiro" style="cursor:grab">
-      <path class="mapa-terra" d="M 380,-400 L 1800,-400 L 1800,850 L 120,850 L 200,350 L 260,310 L 340,260 L 395,210 L 415,150 L 450,110 L 470,50 Z" />
-      <path class="mapa-terra" d="M 365,-400 L 475,-400 L 445,0 L 420,95 L 365,175 L 330,235 L 250,295 L 145,342 L 112,346 L 118,325 L 210,245 L 295,140 Z" />
-      <path class="mapa-terra" d="M 105,360 L 165,362 L 110,850 L 20,850 Z" />
-      <path class="mapa-terra" d="M 355,195 L 385,190 L 380,225 L 345,235 Z" />
-      <path class="mapa-terra" d="M 285,270 L 325,260 L 315,295 L 275,300 Z" />
-
-      <!-- Cursos dos rios interiores (Rio Vouga, Rio Caima e Rio Águeda) -->
-      <g fill="none" stroke="#6aa6c8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
-        <!-- Rio Vouga (desagua na Ria junto a Aveiro, passando por Ponte de Requeixo, Carvoeiro e Poço de Santiago) -->
-        <path d="M 385,318 C 560,355 760,405 916,425 C 1040,395 1150,335 1243,295 C 1320,282 1385,276 1442,271 C 1510,262 1580,250 1650,240" stroke-width="5.5" />
-        <!-- Rio Caima (passa em Telhadela e junta-se ao Vouga) -->
-        <path d="M 1210,30 C 1195,95 1175,145 1174,183 C 1178,235 1195,275 1215,305" stroke-width="4" />
-        <!-- Rio Águeda / Pateira (liga Óis da Ribeira / Requeixo ao baixo Vouga) -->
-        <path d="M 916,425 C 938,438 952,445 962,447 C 1020,455 1090,468 1170,480" stroke-width="4" />
-      </g>
-
-      <!-- Símbolo minimalista do Norte no mar -->
-      <g transform="translate(68, 72)" aria-hidden="true" opacity="0.72">
-        <circle cx="0" cy="0" r="16" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.3" />
-        <polygon points="0,-13 3.5,2 0,-1 -3.5,2" fill="#dc2626" />
-        <polygon points="0,13 3.5,-2 0,1 -3.5,-2" fill="currentColor" fill-opacity="0.3" />
-        <text x="0" y="-19" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" letter-spacing="0.06em">N</text>
-      </g>
-
-      <text class="mapa-label" x="45" y="160">OCEANO ATLÂNTICO</text>
-      <text class="mapa-label" x="505" y="-164">Espinho</text>
-      <text class="mapa-label" x="462" y="-70">Cortegaça</text>
-      <text class="mapa-label" x="398" y="30">Furadouro</text>
-      <text class="mapa-label" x="480" y="75">Ovar</text>
-      <text class="mapa-label" x="505" y="130">Estarreja</text>
-      <text class="mapa-label" x="445" y="210">Murtosa</text>
-      <text class="mapa-label" x="285" y="182">Torreira</text>
-      <text class="mapa-label" x="145" y="295">São Jacinto</text>
-      <text class="mapa-label" x="395" y="315">Aveiro</text>
-      <text class="mapa-label" x="245" y="395">Ílhavo / Barra</text>
-      <text class="mapa-label" x="155" y="472">Costa Nova / Vagueira</text>
-      <text class="mapa-label" x="835" y="405">Ponte de Requeixo</text>
-      <text class="mapa-label" x="1180" y="275">Carvoeiro (Rio Vouga)</text>
-      <text class="mapa-label" x="1365" y="252">Poço de Santiago (Vouga)</text>
-      <text class="mapa-label" x="1192" y="180">Rio Caima (Telhadela)</text>
-      <text class="mapa-label" x="978" y="468">Óis da Ribeira / Rio Águeda</text>
-
-      <g id="mapa-pins"></g>
-    </svg>
+    <svg id="mapa-svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" aria-label="Mapa de Pesca" style="cursor:grab"></svg>
     <div style="position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:4px;z-index:3;">
       <button type="button" id="zoom-in" class="icon-btn" style="padding:0.25rem 0.55rem;" title="Aproximar">+</button>
       <button type="button" id="zoom-out" class="icon-btn" style="padding:0.25rem 0.55rem;" title="Afastar">−</button>
@@ -277,10 +434,13 @@ function initMap() {
     <div id="mapa-popup" class="mapa-popup" hidden></div>
   `;
 
+  renderBaseMapForDistrito(getActiveMapDistrito());
+
   const svg = $("mapa-svg");
 
   function zoomBy(factor) {
-    const newW = Math.min(MAX_MAP_W, Math.max(MIN_MAP_W, mapView.w * factor));
+    const cfg = getCurrentMapConfig();
+    const newW = Math.min(cfg.maxW, Math.max(cfg.minW, mapView.w * factor));
     const newH = newW * (420 / 600);
     mapView.x -= (newW - mapView.w) / 2;
     mapView.y -= (newH - mapView.h) / 2;
@@ -292,7 +452,7 @@ function initMap() {
   $("zoom-in").addEventListener("click", () => zoomBy(0.8));
   $("zoom-out").addEventListener("click", () => zoomBy(1.25));
   $("zoom-reset").addEventListener("click", () => {
-    mapView = { x: 0, y: 0, w: 600, h: 420 };
+    mapView = { ...getCurrentMapConfig().defaultView };
     updateViewBox();
   });
 
@@ -347,6 +507,9 @@ function initMap() {
 }
 
 function updateMapMarkers(groups) {
+  const activeDistrito = getActiveMapDistrito();
+  renderBaseMapForDistrito(activeDistrito);
+
   const pinsLayer = $("mapa-pins");
   const popup = $("mapa-popup");
   if (!pinsLayer) return;
@@ -384,7 +547,9 @@ function updateMapMarkers(groups) {
     pinsLayer.appendChild(circle);
   });
 
-  if (visiblePoints.length > 0) {
+  updateZoneLabelsVisibility(visiblePoints);
+
+  if (activeDistrito === "aveiro" && visiblePoints.length > 0) {
     const hasInland = visiblePoints.some(([cx]) => cx > 750);
     const hasCoast = visiblePoints.some(([cx]) => cx <= 750);
 
@@ -393,13 +558,13 @@ function updateMapMarkers(groups) {
       const ys = visiblePoints.map((p) => p[1]);
       const centerX = (Math.min(...xs) + Math.max(...xs)) / 2;
       const centerY = (Math.min(...ys) + Math.max(...ys)) / 2;
-      mapView.w = 720;
-      mapView.h = 720 * (420 / 600);
+      mapView.w = 760;
+      mapView.h = 760 * (420 / 600);
       mapView.x = centerX - mapView.w / 2;
       mapView.y = centerY - mapView.h / 2;
       updateViewBox();
     } else if (!hasInland && hasCoast && mapView.x > 450) {
-      mapView = { x: 0, y: 0, w: 600, h: 420 };
+      mapView = { ...MAP_CONFIGS.aveiro.defaultView };
       updateViewBox();
     } else {
       updateDynamicScaleElements();
