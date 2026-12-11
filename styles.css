@@ -81,7 +81,7 @@
 }
 
 html {
-  scrollbar-color: var(--channel) var(--chip4);
+  scrollbar-color: var(--channel) var(--chip2);
   min-height: 100%;
   min-width: 100%;
 }
